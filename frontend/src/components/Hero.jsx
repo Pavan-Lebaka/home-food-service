@@ -1,9 +1,7 @@
-import React, { Suspense, lazy, useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { Sparkles, Leaf, ShieldCheck, Heart, PackageCheck, Gift, ArrowRight, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import StaticFallback from './3d/StaticFallback';
-
-const Hero3DScene = lazy(() => import('./3d/Hero3DScene'));
+import HeroMediaShowcase from './HeroMediaShowcase';
 
 const SLIDES = [
   {
@@ -180,9 +178,7 @@ export default function Hero({ onWhatsAppClick, onSelectCategory }) {
         </div>
 
         <div className="hero-illustration-wrap">
-          <Suspense fallback={<StaticFallback className="hero-static-illustration" />}>
-            <Hero3DScene currentSlide={currentSlide} className="hero-3d-scene" />
-          </Suspense>
+          <HeroMediaShowcase currentSlide={currentSlide} className="hero-showcase-view" />
         </div>
       </div>
 

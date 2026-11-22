@@ -1,5 +1,4 @@
 export const INITIAL_PRODUCTS = [
-  // --- NON-VEG PICKLES ---
   {
     id: 'chicken-pickle',
     name: 'Chicken Pickle',
@@ -17,12 +16,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 48,
     inStock: true,
     ingredients: 'Fresh tender chicken, Homemade garam masala, Lemon juice, Ginger garlic, Red chilli, Cold pressed oil',
-    variantPrices: {
-      '250g': 249,
-      '500g': 499,
-      '1kg': 999,
-      '2kg': 1949
-    }
+    variantPrices: { '250g': 249, '500g': 499, '1kg': 999, '2kg': 1949 }
   },
   {
     id: 'prawn-pickle',
@@ -37,19 +31,12 @@ export const INITIAL_PRODUCTS = [
     badge: 'Premium Special',
     image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220654/bramarambika_foods/prawn-pickle.jpg',
     taste: 'Rich & Fiery',
-    rating: 5.0,
+    rating: 5,
     reviewCount: 32,
     inStock: true,
     ingredients: 'Fresh coastal prawns, Diviseema pickle masala, Garlic, Lemon, Fenugreek, Mustard, Pure oil',
-    variantPrices: {
-      '250g': 349,
-      '500g': 699,
-      '1kg': 1299,
-      '2kg': 2499
-    }
+    variantPrices: { '250g': 349, '500g': 699, '1kg': 1299, '2kg': 2499 }
   },
-
-  // --- VEG PICKLES ---
   {
     id: 'avakaya-pickle',
     name: 'Andhra Avakaya (Cut Mango Pickle)',
@@ -63,16 +50,11 @@ export const INITIAL_PRODUCTS = [
     badge: 'All-Time Classic',
     image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220635/bramarambika_foods/avakaya.jpg',
     taste: 'Sharp, Tangy & Fiery',
-    rating: 5.0,
+    rating: 5,
     reviewCount: 86,
     inStock: true,
     ingredients: 'Raw sour mango, Fresh mustard powder, Guntur red chilli, Garlic cloves, Cold-pressed groundnut oil, Salt',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
+    variantPrices: { '250g': 129, '500g': 249, '1kg': 449, '2kg': 869 }
   },
   {
     id: 'gongura-pickle',
@@ -91,12 +73,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 64,
     inStock: true,
     ingredients: 'Red Gongura leaves, Garlic, Red chilli, Coriander, Fenugreek, Mustard, Groundnut oil',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
+    variantPrices: { '250g': 129, '500g': 249, '1kg': 449, '2kg': 869 }
   },
   {
     id: 'tomato-pickle',
@@ -115,12 +92,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 42,
     inStock: true,
     ingredients: 'Farm tomatoes, Aged tamarind, Garlic, Fenugreek, Mustard, Red chilli, Groundnut oil',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
+    variantPrices: { '250g': 129, '500g': 249, '1kg': 449, '2kg': 869 }
   },
   {
     id: 'allam-pickle',
@@ -139,12 +111,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 35,
     inStock: true,
     ingredients: 'Fresh ginger root, Organic jaggery, Aged tamarind, Red chilli, Mustard, Salt, Cold-pressed oil',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
+    variantPrices: { '250g': 129, '500g': 249, '1kg': 449, '2kg': 869 }
   },
   {
     id: 'lemon-pickle',
@@ -163,12 +130,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 37,
     inStock: true,
     ingredients: 'Thin-skinned country lemons, Sea salt, Mustard, Fenugreek, Red chilli powder, Groundnut oil',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
+    variantPrices: { '250g': 129, '500g': 249, '1kg': 449, '2kg': 869 }
   },
   {
     id: 'cauliflower-pickle',
@@ -187,12 +149,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 29,
     inStock: true,
     ingredients: 'Crisp cauliflower, Mustard powder, Guntur chilli, Lemon, Garlic, Cold-pressed oil',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
+    variantPrices: { '250g': 129, '500g': 249, '1kg': 449, '2kg': 869 }
   },
   {
     id: 'dondakaya-pickle',
@@ -211,15 +168,8 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 24,
     inStock: true,
     ingredients: 'Tender Ivy Gourd (Tindora), Mustard, Garlic, Lemon, Fenugreek, Red chilli, Pure oil',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
+    variantPrices: { '250g': 129, '500g': 249, '1kg': 449, '2kg': 869 }
   },
-
-  // --- PINDI VANTALU (SWEETS & SNACKS) ---
   {
     id: 'arisalu',
     name: 'Ariselu',
@@ -233,258 +183,11 @@ export const INITIAL_PRODUCTS = [
     badge: 'Festive Special',
     image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220634/bramarambika_foods/arisalu.jpg',
     taste: 'Rich & Sweet',
-    rating: 5.0,
+    rating: 5,
     reviewCount: 78,
     inStock: true,
     ingredients: 'Fresh wet rice flour, Organic country jaggery, White sesame seeds, Cardamom, Pure cooking oil',
-    variantPrices: {
-      '250g': 109,
-      '500g': 199,
-      '1kg': 349,
-      '2kg': 679
-    }
-  },
-
-  // --- TRADITIONAL PODIS (KARAM PODIS) ---
-  {
-    id: 'kandi-podi',
-    name: 'Kandi Podi (Andhra Gunpowder)',
-    teluguName: 'కంది పొడి (Parupu Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 449,
-    unit: 'kg',
-    tagline: 'Traditional roasted toor dal gunpowder for hot rice & ghee',
-    description: 'Stone-ground roasted toor dal and lentils seasoned with dry red chillies, fragrant cumin, garlic, and curry leaves. The classic Telugu soul food.',
-    badge: 'Hot Seller',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220647/bramarambika_foods/karam-boondhi.jpg',
-    taste: 'Nutty, Aromatic & Mildly Spiced',
-    rating: 5.0,
-    reviewCount: 44,
-    inStock: true,
-    ingredients: 'Roasted toor dal, Chana dal, Cumin, Garlic cloves, Guntur red chilli, Hing, Curry leaves, Salt, Cold-pressed oil',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
-  },
-  {
-    id: 'palli-karam',
-    name: 'Palli Karam (Roasted Peanut Podi)',
-    teluguName: 'పల్లి కారం / వేరుశెనగ కారప్పొడి',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Crispy roasted peanut garlic podi for idli, dosa & rice',
-    description: 'Farm peanuts slow-roasted to golden perfection, coarse-ground with fiery red chillies and whole cloves of garlic for an irresistible breakfast kick.',
-    badge: 'Breakfast Favorite',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220648/bramarambika_foods/karapusa.jpg',
-    taste: 'Crunchy, Nutty & Spicy',
-    rating: 4.9,
-    reviewCount: 38,
-    inStock: true,
-    ingredients: 'Slow-roasted peanuts, Dry red chillies, Garlic cloves, Cumin seeds, Rock salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'nuvvula-karam',
-    name: 'Nuvvula Karam (Roasted Sesame Podi)',
-    teluguName: 'నువ్వుల కారం పొడి (Sesame Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Roasted sesame & garlic gunpowder for health & authentic taste',
-    description: 'Rich desi sesame seeds dry-roasted until fragrant and pounded with sun-dried red chillies and garlic. Packed with natural calcium and authentic Telugu flavour.',
-    badge: 'Iron & Calcium Rich',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220656/bramarambika_foods/savouries.jpg',
-    taste: 'Earthy, Rich & Warming',
-    rating: 4.9,
-    reviewCount: 31,
-    inStock: true,
-    ingredients: 'Desi sesame seeds (nuvvulu), Guntur red chillies, Roasted garlic, Cumin, Salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'kobbari-karam',
-    name: 'Kobbari Karam (Coconut Garlic Podi)',
-    teluguName: 'కొబ్బరి కారం (Kobbari Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Toasted coconut & garlic spice powder for hot rice & tiffins',
-    description: 'Premium dried coconut slow-toasted to a golden hue and pounded with crispy garlic and fiery Guntur chillies. Adds an unmatched aromatic crunch to every meal.',
-    badge: 'Diviseema Classic',
-    image: '/images/kobbari-karam.jpg',
-    taste: 'Sweet, Savory & Spicy',
-    rating: 5.0,
-    reviewCount: 52,
-    inStock: true,
-    ingredients: 'Dry grated coconut (kobbari), Roasted garlic cloves, Dry red chillies, Cumin, Rock salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'flaxseed-garlic-podi',
-    name: 'Flaxseed Garlic Podi (Avisa Ginjala Karam)',
-    teluguName: 'అవిస గింజల వెల్లుల్లి కారం',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Nutrient-rich roasted flaxseed & garlic health podi',
-    description: 'Omega-3 and fiber-packed flaxseeds roasted and hand-pounded with crushed garlic, roasted cumin, and red chillies. Guilt-free traditional wellness in every spoonful.',
-    badge: 'Omega-3 Superfood',
-    image: '/images/flaxseed-garlic-podi.jpg',
-    taste: 'Nutty, Zesty & Heart-Healthy',
-    rating: 4.8,
-    reviewCount: 29,
-    inStock: true,
-    ingredients: 'Roasted golden flaxseeds (avisa ginjalu), Garlic cloves, Cumin, Red chilli, Curry leaves, Salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'chicken-karappodi',
-    name: 'Chicken Karappodi',
-    teluguName: 'చికెన్ కారప్పొడి (Chicken Karappodi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1099,
-    unit: 'kg',
-    tagline: 'Crispy roasted shredded chicken in fiery Andhra podi',
-    description: 'Tender chicken dried and slow-roasted until crisply savoury, then blended with home-ground Andhra spices, roasted garlic, and fiery red chillies. Signature kitchen masterpiece.',
-    badge: 'Signature Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Fiery, Savoury & Crispy Meat Crunch',
-    rating: 5.0,
-    reviewCount: 56,
-    inStock: true,
-    ingredients: 'Farm-fresh boneless chicken, Ginger garlic, Red chilli, Roasted coriander seeds, Cloves, Cinnamon, Curry leaves, Cold-pressed oil',
-    variantPrices: {
-      '250g': 299,
-      '500g': 579,
-      '1kg': 1099,
-      '2kg': 2099
-    }
-  },
-  {
-    id: 'prawns-karam-podi',
-    name: 'Prawns Karam Podi',
-    teluguName: 'రొయ్యల కారం పొడి (Prawns Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1299,
-    unit: 'kg',
-    tagline: 'Coastal Diviseema prawns roasted with fiery garlic spices',
-    description: 'Authentic coastal prawns cleaned and roasted crisp, then pounded with whole roasted spices, garlic, and fiery chillies. Pairs heavenly with steaming rice and ghee.',
-    badge: 'Coastal Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220654/bramarambika_foods/prawn-pickle.jpg',
-    taste: 'Coastal Rich, Smoky & Fiery',
-    rating: 5.0,
-    reviewCount: 47,
-    inStock: true,
-    ingredients: 'Fresh coastal prawns, Diviseema spice blend, Garlic, Roasted cumin, Coriander, Red chilli, Pure oil',
-    variantPrices: {
-      '250g': 349,
-      '500g': 679,
-      '1kg': 1299,
-      '2kg': 2499
-    }
-  },
-  {
-    id: 'fish-karam-podi',
-    name: 'Fish Karam Podi',
-    teluguName: 'చేపల కారం పొడి (Fish Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 999,
-    unit: 'kg',
-    tagline: 'Boneless spiced fish slow-roasted into aromatic karam',
-    description: 'Delicate boneless fish seasoned and dehydrated to crispy perfection, stone-ground with roasted curry leaves, crushed pepper, garlic, and Andhra spices.',
-    badge: 'Fresh Catch',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220652/bramarambika_foods/nonveg-pickles.jpg',
-    taste: 'Rich, Spiced & Herbaceous',
-    rating: 4.8,
-    reviewCount: 26,
-    inStock: true,
-    ingredients: 'Fresh boneless river fish, Crushed black pepper, Roasted curry leaves, Garlic, Red chilli, Fenugreek, Oil',
-    variantPrices: {
-      '250g': 279,
-      '500g': 529,
-      '1kg': 999,
-      '2kg': 1929
-    }
-  },
-  {
-    id: 'dry-fish-karam',
-    name: 'Dry Fish Karam (Endu Chepala Karam)',
-    teluguName: 'ఎండు చేపల కారం (Endu Chepala Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 899,
-    unit: 'kg',
-    tagline: 'Traditional coastal sun-dried fish with roasted garlic tadka',
-    description: 'Traditional village style sun-dried coastal fish carefully roasted with golden garlic cloves, red chillies, and cumin for the nostalgic pungent rustic Andhra taste.',
-    badge: 'Grandma Heritage',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220662/bramarambika_foods/veg-pickles.jpg',
-    taste: 'Pungent, Earthy & Coastal Fiery',
-    rating: 4.9,
-    reviewCount: 35,
-    inStock: true,
-    ingredients: 'Sun-dried coastal fish (Nethallu), Roasted garlic cloves, Guntur red chilli, Cumin, Mustard, Cold-pressed oil',
-    variantPrices: {
-      '250g': 249,
-      '500g': 479,
-      '1kg': 899,
-      '2kg': 1749
-    }
-  },
-  {
-    id: 'mutton-karam-podi',
-    name: 'Mutton Karam Podi',
-    teluguName: 'మటన్ కారప్పొడి (Mutton Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1499,
-    unit: 'kg',
-    tagline: 'Royal boneless mutton roasted dry into fine aromatic karam',
-    description: 'Choice cuts of boneless mutton slow-simmered, crisped, and pounded with whole royal Andhra spices, garlic, and fiery red chillies. The crown jewel of Telugu non-veg powders.',
-    badge: 'Royal Feast',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Deep Meat Richness & Bold Spice',
-    rating: 5.0,
-    reviewCount: 39,
-    inStock: true,
-    ingredients: 'Tender boneless mutton, Royal garam masala, Roasted garlic, Guntur red chilli, Cloves, Cardamom, Groundnut oil',
-    variantPrices: {
-      '250g': 399,
-      '500g': 779,
-      '1kg': 1499,
-      '2kg': 2899
-    }
+    variantPrices: { '250g': 109, '500g': 199, '1kg': 349, '2kg': 679 }
   },
   {
     id: 'sunnundalu',
@@ -503,254 +206,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 52,
     inStock: true,
     ingredients: 'Whole Urad Dal, Organic Bellam (Jaggery), Pure Cow Ghee, Cardamom powder',
-    variantPrices: {
-      '250g': 109,
-      '500g': 199,
-      '1kg': 349,
-      '2kg': 679
-    }
-  },
-
-  // --- TRADITIONAL PODIS (KARAM PODIS) ---
-  {
-    id: 'kandi-podi',
-    name: 'Kandi Podi (Andhra Gunpowder)',
-    teluguName: 'కంది పొడి (Parupu Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 449,
-    unit: 'kg',
-    tagline: 'Traditional roasted toor dal gunpowder for hot rice & ghee',
-    description: 'Stone-ground roasted toor dal and lentils seasoned with dry red chillies, fragrant cumin, garlic, and curry leaves. The classic Telugu soul food.',
-    badge: 'Hot Seller',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220647/bramarambika_foods/karam-boondhi.jpg',
-    taste: 'Nutty, Aromatic & Mildly Spiced',
-    rating: 5.0,
-    reviewCount: 44,
-    inStock: true,
-    ingredients: 'Roasted toor dal, Chana dal, Cumin, Garlic cloves, Guntur red chilli, Hing, Curry leaves, Salt, Cold-pressed oil',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
-  },
-  {
-    id: 'palli-karam',
-    name: 'Palli Karam (Roasted Peanut Podi)',
-    teluguName: 'పల్లి కారం / వేరుశెనగ కారప్పొడి',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Crispy roasted peanut garlic podi for idli, dosa & rice',
-    description: 'Farm peanuts slow-roasted to golden perfection, coarse-ground with fiery red chillies and whole cloves of garlic for an irresistible breakfast kick.',
-    badge: 'Breakfast Favorite',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220648/bramarambika_foods/karapusa.jpg',
-    taste: 'Crunchy, Nutty & Spicy',
-    rating: 4.9,
-    reviewCount: 38,
-    inStock: true,
-    ingredients: 'Slow-roasted peanuts, Dry red chillies, Garlic cloves, Cumin seeds, Rock salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'nuvvula-karam',
-    name: 'Nuvvula Karam (Roasted Sesame Podi)',
-    teluguName: 'నువ్వుల కారం పొడి (Sesame Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Roasted sesame & garlic gunpowder for health & authentic taste',
-    description: 'Rich desi sesame seeds dry-roasted until fragrant and pounded with sun-dried red chillies and garlic. Packed with natural calcium and authentic Telugu flavour.',
-    badge: 'Iron & Calcium Rich',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220656/bramarambika_foods/savouries.jpg',
-    taste: 'Earthy, Rich & Warming',
-    rating: 4.9,
-    reviewCount: 31,
-    inStock: true,
-    ingredients: 'Desi sesame seeds (nuvvulu), Guntur red chillies, Roasted garlic, Cumin, Salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'kobbari-karam',
-    name: 'Kobbari Karam (Coconut Garlic Podi)',
-    teluguName: 'కొబ్బరి కారం (Kobbari Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Toasted coconut & garlic spice powder for hot rice & tiffins',
-    description: 'Premium dried coconut slow-toasted to a golden hue and pounded with crispy garlic and fiery Guntur chillies. Adds an unmatched aromatic crunch to every meal.',
-    badge: 'Diviseema Classic',
-    image: '/images/kobbari-karam.jpg',
-    taste: 'Sweet, Savory & Spicy',
-    rating: 5.0,
-    reviewCount: 52,
-    inStock: true,
-    ingredients: 'Dry grated coconut (kobbari), Roasted garlic cloves, Dry red chillies, Cumin, Rock salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'flaxseed-garlic-podi',
-    name: 'Flaxseed Garlic Podi (Avisa Ginjala Karam)',
-    teluguName: 'అవిస గింజల వెల్లుల్లి కారం',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Nutrient-rich roasted flaxseed & garlic health podi',
-    description: 'Omega-3 and fiber-packed flaxseeds roasted and hand-pounded with crushed garlic, roasted cumin, and red chillies. Guilt-free traditional wellness in every spoonful.',
-    badge: 'Omega-3 Superfood',
-    image: '/images/flaxseed-garlic-podi.jpg',
-    taste: 'Nutty, Zesty & Heart-Healthy',
-    rating: 4.8,
-    reviewCount: 29,
-    inStock: true,
-    ingredients: 'Roasted golden flaxseeds (avisa ginjalu), Garlic cloves, Cumin, Red chilli, Curry leaves, Salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'chicken-karappodi',
-    name: 'Chicken Karappodi',
-    teluguName: 'చికెన్ కారప్పొడి (Chicken Karappodi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1099,
-    unit: 'kg',
-    tagline: 'Crispy roasted shredded chicken in fiery Andhra podi',
-    description: 'Tender chicken dried and slow-roasted until crisply savoury, then blended with home-ground Andhra spices, roasted garlic, and fiery red chillies. Signature kitchen masterpiece.',
-    badge: 'Signature Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Fiery, Savoury & Crispy Meat Crunch',
-    rating: 5.0,
-    reviewCount: 56,
-    inStock: true,
-    ingredients: 'Farm-fresh boneless chicken, Ginger garlic, Red chilli, Roasted coriander seeds, Cloves, Cinnamon, Curry leaves, Cold-pressed oil',
-    variantPrices: {
-      '250g': 299,
-      '500g': 579,
-      '1kg': 1099,
-      '2kg': 2099
-    }
-  },
-  {
-    id: 'prawns-karam-podi',
-    name: 'Prawns Karam Podi',
-    teluguName: 'రొయ్యల కారం పొడి (Prawns Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1299,
-    unit: 'kg',
-    tagline: 'Coastal Diviseema prawns roasted with fiery garlic spices',
-    description: 'Authentic coastal prawns cleaned and roasted crisp, then pounded with whole roasted spices, garlic, and fiery chillies. Pairs heavenly with steaming rice and ghee.',
-    badge: 'Coastal Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220654/bramarambika_foods/prawn-pickle.jpg',
-    taste: 'Coastal Rich, Smoky & Fiery',
-    rating: 5.0,
-    reviewCount: 47,
-    inStock: true,
-    ingredients: 'Fresh coastal prawns, Diviseema spice blend, Garlic, Roasted cumin, Coriander, Red chilli, Pure oil',
-    variantPrices: {
-      '250g': 349,
-      '500g': 679,
-      '1kg': 1299,
-      '2kg': 2499
-    }
-  },
-  {
-    id: 'fish-karam-podi',
-    name: 'Fish Karam Podi',
-    teluguName: 'చేపల కారం పొడి (Fish Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 999,
-    unit: 'kg',
-    tagline: 'Boneless spiced fish slow-roasted into aromatic karam',
-    description: 'Delicate boneless fish seasoned and dehydrated to crispy perfection, stone-ground with roasted curry leaves, crushed pepper, garlic, and Andhra spices.',
-    badge: 'Fresh Catch',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220652/bramarambika_foods/nonveg-pickles.jpg',
-    taste: 'Rich, Spiced & Herbaceous',
-    rating: 4.8,
-    reviewCount: 26,
-    inStock: true,
-    ingredients: 'Fresh boneless river fish, Crushed black pepper, Roasted curry leaves, Garlic, Red chilli, Fenugreek, Oil',
-    variantPrices: {
-      '250g': 279,
-      '500g': 529,
-      '1kg': 999,
-      '2kg': 1929
-    }
-  },
-  {
-    id: 'dry-fish-karam',
-    name: 'Dry Fish Karam (Endu Chepala Karam)',
-    teluguName: 'ఎండు చేపల కారం (Endu Chepala Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 899,
-    unit: 'kg',
-    tagline: 'Traditional coastal sun-dried fish with roasted garlic tadka',
-    description: 'Traditional village style sun-dried coastal fish carefully roasted with golden garlic cloves, red chillies, and cumin for the nostalgic pungent rustic Andhra taste.',
-    badge: 'Grandma Heritage',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220662/bramarambika_foods/veg-pickles.jpg',
-    taste: 'Pungent, Earthy & Coastal Fiery',
-    rating: 4.9,
-    reviewCount: 35,
-    inStock: true,
-    ingredients: 'Sun-dried coastal fish (Nethallu), Roasted garlic cloves, Guntur red chilli, Cumin, Mustard, Cold-pressed oil',
-    variantPrices: {
-      '250g': 249,
-      '500g': 479,
-      '1kg': 899,
-      '2kg': 1749
-    }
-  },
-  {
-    id: 'mutton-karam-podi',
-    name: 'Mutton Karam Podi',
-    teluguName: 'మటన్ కారప్పొడి (Mutton Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1499,
-    unit: 'kg',
-    tagline: 'Royal boneless mutton roasted dry into fine aromatic karam',
-    description: 'Choice cuts of boneless mutton slow-simmered, crisped, and pounded with whole royal Andhra spices, garlic, and fiery red chillies. The crown jewel of Telugu non-veg powders.',
-    badge: 'Royal Feast',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Deep Meat Richness & Bold Spice',
-    rating: 5.0,
-    reviewCount: 39,
-    inStock: true,
-    ingredients: 'Tender boneless mutton, Royal garam masala, Roasted garlic, Guntur red chilli, Cloves, Cardamom, Groundnut oil',
-    variantPrices: {
-      '250g': 399,
-      '500g': 779,
-      '1kg': 1499,
-      '2kg': 2899
-    }
+    variantPrices: { '250g': 109, '500g': 199, '1kg': 349, '2kg': 679 }
   },
   {
     id: 'kajjikayalu',
@@ -769,12 +225,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 39,
     inStock: true,
     ingredients: 'Fine wheat flour, Dry coconut, Roasted gram (putnala pappu), Jaggery, Cardamom, Pure ghee',
-    variantPrices: {
-      '250g': 109,
-      '500g': 199,
-      '1kg': 399,
-      '2kg': 779
-    }
+    variantPrices: { '250g': 109, '500g': 199, '1kg': 399, '2kg': 779 }
   },
   {
     id: 'ravva-laddu',
@@ -793,254 +244,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 45,
     inStock: true,
     ingredients: 'Roasted Semolina (Rava), Fresh coconut, Sugar, Pure Cow Ghee, Cashews, Raisins, Green cardamom',
-    variantPrices: {
-      '250g': 109,
-      '500g': 199,
-      '1kg': 349,
-      '2kg': 679
-    }
-  },
-
-  // --- TRADITIONAL PODIS (KARAM PODIS) ---
-  {
-    id: 'kandi-podi',
-    name: 'Kandi Podi (Andhra Gunpowder)',
-    teluguName: 'కంది పొడి (Parupu Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 449,
-    unit: 'kg',
-    tagline: 'Traditional roasted toor dal gunpowder for hot rice & ghee',
-    description: 'Stone-ground roasted toor dal and lentils seasoned with dry red chillies, fragrant cumin, garlic, and curry leaves. The classic Telugu soul food.',
-    badge: 'Hot Seller',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220647/bramarambika_foods/karam-boondhi.jpg',
-    taste: 'Nutty, Aromatic & Mildly Spiced',
-    rating: 5.0,
-    reviewCount: 44,
-    inStock: true,
-    ingredients: 'Roasted toor dal, Chana dal, Cumin, Garlic cloves, Guntur red chilli, Hing, Curry leaves, Salt, Cold-pressed oil',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
-  },
-  {
-    id: 'palli-karam',
-    name: 'Palli Karam (Roasted Peanut Podi)',
-    teluguName: 'పల్లి కారం / వేరుశెనగ కారప్పొడి',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Crispy roasted peanut garlic podi for idli, dosa & rice',
-    description: 'Farm peanuts slow-roasted to golden perfection, coarse-ground with fiery red chillies and whole cloves of garlic for an irresistible breakfast kick.',
-    badge: 'Breakfast Favorite',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220648/bramarambika_foods/karapusa.jpg',
-    taste: 'Crunchy, Nutty & Spicy',
-    rating: 4.9,
-    reviewCount: 38,
-    inStock: true,
-    ingredients: 'Slow-roasted peanuts, Dry red chillies, Garlic cloves, Cumin seeds, Rock salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'nuvvula-karam',
-    name: 'Nuvvula Karam (Roasted Sesame Podi)',
-    teluguName: 'నువ్వుల కారం పొడి (Sesame Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Roasted sesame & garlic gunpowder for health & authentic taste',
-    description: 'Rich desi sesame seeds dry-roasted until fragrant and pounded with sun-dried red chillies and garlic. Packed with natural calcium and authentic Telugu flavour.',
-    badge: 'Iron & Calcium Rich',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220656/bramarambika_foods/savouries.jpg',
-    taste: 'Earthy, Rich & Warming',
-    rating: 4.9,
-    reviewCount: 31,
-    inStock: true,
-    ingredients: 'Desi sesame seeds (nuvvulu), Guntur red chillies, Roasted garlic, Cumin, Salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'kobbari-karam',
-    name: 'Kobbari Karam (Coconut Garlic Podi)',
-    teluguName: 'కొబ్బరి కారం (Kobbari Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Toasted coconut & garlic spice powder for hot rice & tiffins',
-    description: 'Premium dried coconut slow-toasted to a golden hue and pounded with crispy garlic and fiery Guntur chillies. Adds an unmatched aromatic crunch to every meal.',
-    badge: 'Diviseema Classic',
-    image: '/images/kobbari-karam.jpg',
-    taste: 'Sweet, Savory & Spicy',
-    rating: 5.0,
-    reviewCount: 52,
-    inStock: true,
-    ingredients: 'Dry grated coconut (kobbari), Roasted garlic cloves, Dry red chillies, Cumin, Rock salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'flaxseed-garlic-podi',
-    name: 'Flaxseed Garlic Podi (Avisa Ginjala Karam)',
-    teluguName: 'అవిస గింజల వెల్లుల్లి కారం',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Nutrient-rich roasted flaxseed & garlic health podi',
-    description: 'Omega-3 and fiber-packed flaxseeds roasted and hand-pounded with crushed garlic, roasted cumin, and red chillies. Guilt-free traditional wellness in every spoonful.',
-    badge: 'Omega-3 Superfood',
-    image: '/images/flaxseed-garlic-podi.jpg',
-    taste: 'Nutty, Zesty & Heart-Healthy',
-    rating: 4.8,
-    reviewCount: 29,
-    inStock: true,
-    ingredients: 'Roasted golden flaxseeds (avisa ginjalu), Garlic cloves, Cumin, Red chilli, Curry leaves, Salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'chicken-karappodi',
-    name: 'Chicken Karappodi',
-    teluguName: 'చికెన్ కారప్పొడి (Chicken Karappodi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1099,
-    unit: 'kg',
-    tagline: 'Crispy roasted shredded chicken in fiery Andhra podi',
-    description: 'Tender chicken dried and slow-roasted until crisply savoury, then blended with home-ground Andhra spices, roasted garlic, and fiery red chillies. Signature kitchen masterpiece.',
-    badge: 'Signature Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Fiery, Savoury & Crispy Meat Crunch',
-    rating: 5.0,
-    reviewCount: 56,
-    inStock: true,
-    ingredients: 'Farm-fresh boneless chicken, Ginger garlic, Red chilli, Roasted coriander seeds, Cloves, Cinnamon, Curry leaves, Cold-pressed oil',
-    variantPrices: {
-      '250g': 299,
-      '500g': 579,
-      '1kg': 1099,
-      '2kg': 2099
-    }
-  },
-  {
-    id: 'prawns-karam-podi',
-    name: 'Prawns Karam Podi',
-    teluguName: 'రొయ్యల కారం పొడి (Prawns Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1299,
-    unit: 'kg',
-    tagline: 'Coastal Diviseema prawns roasted with fiery garlic spices',
-    description: 'Authentic coastal prawns cleaned and roasted crisp, then pounded with whole roasted spices, garlic, and fiery chillies. Pairs heavenly with steaming rice and ghee.',
-    badge: 'Coastal Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220654/bramarambika_foods/prawn-pickle.jpg',
-    taste: 'Coastal Rich, Smoky & Fiery',
-    rating: 5.0,
-    reviewCount: 47,
-    inStock: true,
-    ingredients: 'Fresh coastal prawns, Diviseema spice blend, Garlic, Roasted cumin, Coriander, Red chilli, Pure oil',
-    variantPrices: {
-      '250g': 349,
-      '500g': 679,
-      '1kg': 1299,
-      '2kg': 2499
-    }
-  },
-  {
-    id: 'fish-karam-podi',
-    name: 'Fish Karam Podi',
-    teluguName: 'చేపల కారం పొడి (Fish Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 999,
-    unit: 'kg',
-    tagline: 'Boneless spiced fish slow-roasted into aromatic karam',
-    description: 'Delicate boneless fish seasoned and dehydrated to crispy perfection, stone-ground with roasted curry leaves, crushed pepper, garlic, and Andhra spices.',
-    badge: 'Fresh Catch',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220652/bramarambika_foods/nonveg-pickles.jpg',
-    taste: 'Rich, Spiced & Herbaceous',
-    rating: 4.8,
-    reviewCount: 26,
-    inStock: true,
-    ingredients: 'Fresh boneless river fish, Crushed black pepper, Roasted curry leaves, Garlic, Red chilli, Fenugreek, Oil',
-    variantPrices: {
-      '250g': 279,
-      '500g': 529,
-      '1kg': 999,
-      '2kg': 1929
-    }
-  },
-  {
-    id: 'dry-fish-karam',
-    name: 'Dry Fish Karam (Endu Chepala Karam)',
-    teluguName: 'ఎండు చేపల కారం (Endu Chepala Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 899,
-    unit: 'kg',
-    tagline: 'Traditional coastal sun-dried fish with roasted garlic tadka',
-    description: 'Traditional village style sun-dried coastal fish carefully roasted with golden garlic cloves, red chillies, and cumin for the nostalgic pungent rustic Andhra taste.',
-    badge: 'Grandma Heritage',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220662/bramarambika_foods/veg-pickles.jpg',
-    taste: 'Pungent, Earthy & Coastal Fiery',
-    rating: 4.9,
-    reviewCount: 35,
-    inStock: true,
-    ingredients: 'Sun-dried coastal fish (Nethallu), Roasted garlic cloves, Guntur red chilli, Cumin, Mustard, Cold-pressed oil',
-    variantPrices: {
-      '250g': 249,
-      '500g': 479,
-      '1kg': 899,
-      '2kg': 1749
-    }
-  },
-  {
-    id: 'mutton-karam-podi',
-    name: 'Mutton Karam Podi',
-    teluguName: 'మటన్ కారప్పొడి (Mutton Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1499,
-    unit: 'kg',
-    tagline: 'Royal boneless mutton roasted dry into fine aromatic karam',
-    description: 'Choice cuts of boneless mutton slow-simmered, crisped, and pounded with whole royal Andhra spices, garlic, and fiery red chillies. The crown jewel of Telugu non-veg powders.',
-    badge: 'Royal Feast',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Deep Meat Richness & Bold Spice',
-    rating: 5.0,
-    reviewCount: 39,
-    inStock: true,
-    ingredients: 'Tender boneless mutton, Royal garam masala, Roasted garlic, Guntur red chilli, Cloves, Cardamom, Groundnut oil',
-    variantPrices: {
-      '250g': 399,
-      '500g': 779,
-      '1kg': 1499,
-      '2kg': 2899
-    }
+    variantPrices: { '250g': 109, '500g': 199, '1kg': 349, '2kg': 679 }
   },
   {
     id: 'mysore-pak',
@@ -1059,12 +263,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 56,
     inStock: true,
     ingredients: 'Pure Cow Ghee, Besan (Gram flour), Sugar, Cardamom essence',
-    variantPrices: {
-      '250g': 119,
-      '500g': 219,
-      '1kg': 399,
-      '2kg': 779
-    }
+    variantPrices: { '250g': 119, '500g': 219, '1kg': 399, '2kg': 779 }
   },
   {
     id: 'pappu-chekkalu',
@@ -1079,258 +278,11 @@ export const INITIAL_PRODUCTS = [
     badge: 'Tea-Time Bestseller',
     image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220638/bramarambika_foods/chekkalu.jpg',
     taste: 'Crispy, Savoury & Spiced',
-    rating: 5.0,
+    rating: 5,
     reviewCount: 82,
     inStock: true,
     ingredients: 'Rice flour, Chana dal, Cumin seeds, Curry leaves, Green chilli, Butter, Salt, Refined oil',
-    variantPrices: {
-      '250g': 109,
-      '500g': 199,
-      '1kg': 349,
-      '2kg': 679
-    }
-  },
-
-  // --- TRADITIONAL PODIS (KARAM PODIS) ---
-  {
-    id: 'kandi-podi',
-    name: 'Kandi Podi (Andhra Gunpowder)',
-    teluguName: 'కంది పొడి (Parupu Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 449,
-    unit: 'kg',
-    tagline: 'Traditional roasted toor dal gunpowder for hot rice & ghee',
-    description: 'Stone-ground roasted toor dal and lentils seasoned with dry red chillies, fragrant cumin, garlic, and curry leaves. The classic Telugu soul food.',
-    badge: 'Hot Seller',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220647/bramarambika_foods/karam-boondhi.jpg',
-    taste: 'Nutty, Aromatic & Mildly Spiced',
-    rating: 5.0,
-    reviewCount: 44,
-    inStock: true,
-    ingredients: 'Roasted toor dal, Chana dal, Cumin, Garlic cloves, Guntur red chilli, Hing, Curry leaves, Salt, Cold-pressed oil',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
-  },
-  {
-    id: 'palli-karam',
-    name: 'Palli Karam (Roasted Peanut Podi)',
-    teluguName: 'పల్లి కారం / వేరుశెనగ కారప్పొడి',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Crispy roasted peanut garlic podi for idli, dosa & rice',
-    description: 'Farm peanuts slow-roasted to golden perfection, coarse-ground with fiery red chillies and whole cloves of garlic for an irresistible breakfast kick.',
-    badge: 'Breakfast Favorite',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220648/bramarambika_foods/karapusa.jpg',
-    taste: 'Crunchy, Nutty & Spicy',
-    rating: 4.9,
-    reviewCount: 38,
-    inStock: true,
-    ingredients: 'Slow-roasted peanuts, Dry red chillies, Garlic cloves, Cumin seeds, Rock salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'nuvvula-karam',
-    name: 'Nuvvula Karam (Roasted Sesame Podi)',
-    teluguName: 'నువ్వుల కారం పొడి (Sesame Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Roasted sesame & garlic gunpowder for health & authentic taste',
-    description: 'Rich desi sesame seeds dry-roasted until fragrant and pounded with sun-dried red chillies and garlic. Packed with natural calcium and authentic Telugu flavour.',
-    badge: 'Iron & Calcium Rich',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220656/bramarambika_foods/savouries.jpg',
-    taste: 'Earthy, Rich & Warming',
-    rating: 4.9,
-    reviewCount: 31,
-    inStock: true,
-    ingredients: 'Desi sesame seeds (nuvvulu), Guntur red chillies, Roasted garlic, Cumin, Salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'kobbari-karam',
-    name: 'Kobbari Karam (Coconut Garlic Podi)',
-    teluguName: 'కొబ్బరి కారం (Kobbari Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Toasted coconut & garlic spice powder for hot rice & tiffins',
-    description: 'Premium dried coconut slow-toasted to a golden hue and pounded with crispy garlic and fiery Guntur chillies. Adds an unmatched aromatic crunch to every meal.',
-    badge: 'Diviseema Classic',
-    image: '/images/kobbari-karam.jpg',
-    taste: 'Sweet, Savory & Spicy',
-    rating: 5.0,
-    reviewCount: 52,
-    inStock: true,
-    ingredients: 'Dry grated coconut (kobbari), Roasted garlic cloves, Dry red chillies, Cumin, Rock salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'flaxseed-garlic-podi',
-    name: 'Flaxseed Garlic Podi (Avisa Ginjala Karam)',
-    teluguName: 'అవిస గింజల వెల్లుల్లి కారం',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Nutrient-rich roasted flaxseed & garlic health podi',
-    description: 'Omega-3 and fiber-packed flaxseeds roasted and hand-pounded with crushed garlic, roasted cumin, and red chillies. Guilt-free traditional wellness in every spoonful.',
-    badge: 'Omega-3 Superfood',
-    image: '/images/flaxseed-garlic-podi.jpg',
-    taste: 'Nutty, Zesty & Heart-Healthy',
-    rating: 4.8,
-    reviewCount: 29,
-    inStock: true,
-    ingredients: 'Roasted golden flaxseeds (avisa ginjalu), Garlic cloves, Cumin, Red chilli, Curry leaves, Salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'chicken-karappodi',
-    name: 'Chicken Karappodi',
-    teluguName: 'చికెన్ కారప్పొడి (Chicken Karappodi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1099,
-    unit: 'kg',
-    tagline: 'Crispy roasted shredded chicken in fiery Andhra podi',
-    description: 'Tender chicken dried and slow-roasted until crisply savoury, then blended with home-ground Andhra spices, roasted garlic, and fiery red chillies. Signature kitchen masterpiece.',
-    badge: 'Signature Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Fiery, Savoury & Crispy Meat Crunch',
-    rating: 5.0,
-    reviewCount: 56,
-    inStock: true,
-    ingredients: 'Farm-fresh boneless chicken, Ginger garlic, Red chilli, Roasted coriander seeds, Cloves, Cinnamon, Curry leaves, Cold-pressed oil',
-    variantPrices: {
-      '250g': 299,
-      '500g': 579,
-      '1kg': 1099,
-      '2kg': 2099
-    }
-  },
-  {
-    id: 'prawns-karam-podi',
-    name: 'Prawns Karam Podi',
-    teluguName: 'రొయ్యల కారం పొడి (Prawns Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1299,
-    unit: 'kg',
-    tagline: 'Coastal Diviseema prawns roasted with fiery garlic spices',
-    description: 'Authentic coastal prawns cleaned and roasted crisp, then pounded with whole roasted spices, garlic, and fiery chillies. Pairs heavenly with steaming rice and ghee.',
-    badge: 'Coastal Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220654/bramarambika_foods/prawn-pickle.jpg',
-    taste: 'Coastal Rich, Smoky & Fiery',
-    rating: 5.0,
-    reviewCount: 47,
-    inStock: true,
-    ingredients: 'Fresh coastal prawns, Diviseema spice blend, Garlic, Roasted cumin, Coriander, Red chilli, Pure oil',
-    variantPrices: {
-      '250g': 349,
-      '500g': 679,
-      '1kg': 1299,
-      '2kg': 2499
-    }
-  },
-  {
-    id: 'fish-karam-podi',
-    name: 'Fish Karam Podi',
-    teluguName: 'చేపల కారం పొడి (Fish Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 999,
-    unit: 'kg',
-    tagline: 'Boneless spiced fish slow-roasted into aromatic karam',
-    description: 'Delicate boneless fish seasoned and dehydrated to crispy perfection, stone-ground with roasted curry leaves, crushed pepper, garlic, and Andhra spices.',
-    badge: 'Fresh Catch',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220652/bramarambika_foods/nonveg-pickles.jpg',
-    taste: 'Rich, Spiced & Herbaceous',
-    rating: 4.8,
-    reviewCount: 26,
-    inStock: true,
-    ingredients: 'Fresh boneless river fish, Crushed black pepper, Roasted curry leaves, Garlic, Red chilli, Fenugreek, Oil',
-    variantPrices: {
-      '250g': 279,
-      '500g': 529,
-      '1kg': 999,
-      '2kg': 1929
-    }
-  },
-  {
-    id: 'dry-fish-karam',
-    name: 'Dry Fish Karam (Endu Chepala Karam)',
-    teluguName: 'ఎండు చేపల కారం (Endu Chepala Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 899,
-    unit: 'kg',
-    tagline: 'Traditional coastal sun-dried fish with roasted garlic tadka',
-    description: 'Traditional village style sun-dried coastal fish carefully roasted with golden garlic cloves, red chillies, and cumin for the nostalgic pungent rustic Andhra taste.',
-    badge: 'Grandma Heritage',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220662/bramarambika_foods/veg-pickles.jpg',
-    taste: 'Pungent, Earthy & Coastal Fiery',
-    rating: 4.9,
-    reviewCount: 35,
-    inStock: true,
-    ingredients: 'Sun-dried coastal fish (Nethallu), Roasted garlic cloves, Guntur red chilli, Cumin, Mustard, Cold-pressed oil',
-    variantPrices: {
-      '250g': 249,
-      '500g': 479,
-      '1kg': 899,
-      '2kg': 1749
-    }
-  },
-  {
-    id: 'mutton-karam-podi',
-    name: 'Mutton Karam Podi',
-    teluguName: 'మటన్ కారప్పొడి (Mutton Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1499,
-    unit: 'kg',
-    tagline: 'Royal boneless mutton roasted dry into fine aromatic karam',
-    description: 'Choice cuts of boneless mutton slow-simmered, crisped, and pounded with whole royal Andhra spices, garlic, and fiery red chillies. The crown jewel of Telugu non-veg powders.',
-    badge: 'Royal Feast',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Deep Meat Richness & Bold Spice',
-    rating: 5.0,
-    reviewCount: 39,
-    inStock: true,
-    ingredients: 'Tender boneless mutton, Royal garam masala, Roasted garlic, Guntur red chilli, Cloves, Cardamom, Groundnut oil',
-    variantPrices: {
-      '250g': 399,
-      '500g': 779,
-      '1kg': 1499,
-      '2kg': 2899
-    }
+    variantPrices: { '250g': 109, '500g': 199, '1kg': 349, '2kg': 679 }
   },
   {
     id: 'karapusa',
@@ -1349,254 +301,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 41,
     inStock: true,
     ingredients: 'Gram flour (Besan), Rice flour, Ajwain (Vamu), Red chilli, Butter, Salt, Oil',
-    variantPrices: {
-      '250g': 109,
-      '500g': 199,
-      '1kg': 349,
-      '2kg': 679
-    }
-  },
-
-  // --- TRADITIONAL PODIS (KARAM PODIS) ---
-  {
-    id: 'kandi-podi',
-    name: 'Kandi Podi (Andhra Gunpowder)',
-    teluguName: 'కంది పొడి (Parupu Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 449,
-    unit: 'kg',
-    tagline: 'Traditional roasted toor dal gunpowder for hot rice & ghee',
-    description: 'Stone-ground roasted toor dal and lentils seasoned with dry red chillies, fragrant cumin, garlic, and curry leaves. The classic Telugu soul food.',
-    badge: 'Hot Seller',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220647/bramarambika_foods/karam-boondhi.jpg',
-    taste: 'Nutty, Aromatic & Mildly Spiced',
-    rating: 5.0,
-    reviewCount: 44,
-    inStock: true,
-    ingredients: 'Roasted toor dal, Chana dal, Cumin, Garlic cloves, Guntur red chilli, Hing, Curry leaves, Salt, Cold-pressed oil',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
-  },
-  {
-    id: 'palli-karam',
-    name: 'Palli Karam (Roasted Peanut Podi)',
-    teluguName: 'పల్లి కారం / వేరుశెనగ కారప్పొడి',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Crispy roasted peanut garlic podi for idli, dosa & rice',
-    description: 'Farm peanuts slow-roasted to golden perfection, coarse-ground with fiery red chillies and whole cloves of garlic for an irresistible breakfast kick.',
-    badge: 'Breakfast Favorite',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220648/bramarambika_foods/karapusa.jpg',
-    taste: 'Crunchy, Nutty & Spicy',
-    rating: 4.9,
-    reviewCount: 38,
-    inStock: true,
-    ingredients: 'Slow-roasted peanuts, Dry red chillies, Garlic cloves, Cumin seeds, Rock salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'nuvvula-karam',
-    name: 'Nuvvula Karam (Roasted Sesame Podi)',
-    teluguName: 'నువ్వుల కారం పొడి (Sesame Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Roasted sesame & garlic gunpowder for health & authentic taste',
-    description: 'Rich desi sesame seeds dry-roasted until fragrant and pounded with sun-dried red chillies and garlic. Packed with natural calcium and authentic Telugu flavour.',
-    badge: 'Iron & Calcium Rich',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220656/bramarambika_foods/savouries.jpg',
-    taste: 'Earthy, Rich & Warming',
-    rating: 4.9,
-    reviewCount: 31,
-    inStock: true,
-    ingredients: 'Desi sesame seeds (nuvvulu), Guntur red chillies, Roasted garlic, Cumin, Salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'kobbari-karam',
-    name: 'Kobbari Karam (Coconut Garlic Podi)',
-    teluguName: 'కొబ్బరి కారం (Kobbari Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Toasted coconut & garlic spice powder for hot rice & tiffins',
-    description: 'Premium dried coconut slow-toasted to a golden hue and pounded with crispy garlic and fiery Guntur chillies. Adds an unmatched aromatic crunch to every meal.',
-    badge: 'Diviseema Classic',
-    image: '/images/kobbari-karam.jpg',
-    taste: 'Sweet, Savory & Spicy',
-    rating: 5.0,
-    reviewCount: 52,
-    inStock: true,
-    ingredients: 'Dry grated coconut (kobbari), Roasted garlic cloves, Dry red chillies, Cumin, Rock salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'flaxseed-garlic-podi',
-    name: 'Flaxseed Garlic Podi (Avisa Ginjala Karam)',
-    teluguName: 'అవిస గింజల వెల్లుల్లి కారం',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Nutrient-rich roasted flaxseed & garlic health podi',
-    description: 'Omega-3 and fiber-packed flaxseeds roasted and hand-pounded with crushed garlic, roasted cumin, and red chillies. Guilt-free traditional wellness in every spoonful.',
-    badge: 'Omega-3 Superfood',
-    image: '/images/flaxseed-garlic-podi.jpg',
-    taste: 'Nutty, Zesty & Heart-Healthy',
-    rating: 4.8,
-    reviewCount: 29,
-    inStock: true,
-    ingredients: 'Roasted golden flaxseeds (avisa ginjalu), Garlic cloves, Cumin, Red chilli, Curry leaves, Salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'chicken-karappodi',
-    name: 'Chicken Karappodi',
-    teluguName: 'చికెన్ కారప్పొడి (Chicken Karappodi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1099,
-    unit: 'kg',
-    tagline: 'Crispy roasted shredded chicken in fiery Andhra podi',
-    description: 'Tender chicken dried and slow-roasted until crisply savoury, then blended with home-ground Andhra spices, roasted garlic, and fiery red chillies. Signature kitchen masterpiece.',
-    badge: 'Signature Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Fiery, Savoury & Crispy Meat Crunch',
-    rating: 5.0,
-    reviewCount: 56,
-    inStock: true,
-    ingredients: 'Farm-fresh boneless chicken, Ginger garlic, Red chilli, Roasted coriander seeds, Cloves, Cinnamon, Curry leaves, Cold-pressed oil',
-    variantPrices: {
-      '250g': 299,
-      '500g': 579,
-      '1kg': 1099,
-      '2kg': 2099
-    }
-  },
-  {
-    id: 'prawns-karam-podi',
-    name: 'Prawns Karam Podi',
-    teluguName: 'రొయ్యల కారం పొడి (Prawns Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1299,
-    unit: 'kg',
-    tagline: 'Coastal Diviseema prawns roasted with fiery garlic spices',
-    description: 'Authentic coastal prawns cleaned and roasted crisp, then pounded with whole roasted spices, garlic, and fiery chillies. Pairs heavenly with steaming rice and ghee.',
-    badge: 'Coastal Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220654/bramarambika_foods/prawn-pickle.jpg',
-    taste: 'Coastal Rich, Smoky & Fiery',
-    rating: 5.0,
-    reviewCount: 47,
-    inStock: true,
-    ingredients: 'Fresh coastal prawns, Diviseema spice blend, Garlic, Roasted cumin, Coriander, Red chilli, Pure oil',
-    variantPrices: {
-      '250g': 349,
-      '500g': 679,
-      '1kg': 1299,
-      '2kg': 2499
-    }
-  },
-  {
-    id: 'fish-karam-podi',
-    name: 'Fish Karam Podi',
-    teluguName: 'చేపల కారం పొడి (Fish Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 999,
-    unit: 'kg',
-    tagline: 'Boneless spiced fish slow-roasted into aromatic karam',
-    description: 'Delicate boneless fish seasoned and dehydrated to crispy perfection, stone-ground with roasted curry leaves, crushed pepper, garlic, and Andhra spices.',
-    badge: 'Fresh Catch',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220652/bramarambika_foods/nonveg-pickles.jpg',
-    taste: 'Rich, Spiced & Herbaceous',
-    rating: 4.8,
-    reviewCount: 26,
-    inStock: true,
-    ingredients: 'Fresh boneless river fish, Crushed black pepper, Roasted curry leaves, Garlic, Red chilli, Fenugreek, Oil',
-    variantPrices: {
-      '250g': 279,
-      '500g': 529,
-      '1kg': 999,
-      '2kg': 1929
-    }
-  },
-  {
-    id: 'dry-fish-karam',
-    name: 'Dry Fish Karam (Endu Chepala Karam)',
-    teluguName: 'ఎండు చేపల కారం (Endu Chepala Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 899,
-    unit: 'kg',
-    tagline: 'Traditional coastal sun-dried fish with roasted garlic tadka',
-    description: 'Traditional village style sun-dried coastal fish carefully roasted with golden garlic cloves, red chillies, and cumin for the nostalgic pungent rustic Andhra taste.',
-    badge: 'Grandma Heritage',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220662/bramarambika_foods/veg-pickles.jpg',
-    taste: 'Pungent, Earthy & Coastal Fiery',
-    rating: 4.9,
-    reviewCount: 35,
-    inStock: true,
-    ingredients: 'Sun-dried coastal fish (Nethallu), Roasted garlic cloves, Guntur red chilli, Cumin, Mustard, Cold-pressed oil',
-    variantPrices: {
-      '250g': 249,
-      '500g': 479,
-      '1kg': 899,
-      '2kg': 1749
-    }
-  },
-  {
-    id: 'mutton-karam-podi',
-    name: 'Mutton Karam Podi',
-    teluguName: 'మటన్ కారప్పొడి (Mutton Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1499,
-    unit: 'kg',
-    tagline: 'Royal boneless mutton roasted dry into fine aromatic karam',
-    description: 'Choice cuts of boneless mutton slow-simmered, crisped, and pounded with whole royal Andhra spices, garlic, and fiery red chillies. The crown jewel of Telugu non-veg powders.',
-    badge: 'Royal Feast',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Deep Meat Richness & Bold Spice',
-    rating: 5.0,
-    reviewCount: 39,
-    inStock: true,
-    ingredients: 'Tender boneless mutton, Royal garam masala, Roasted garlic, Guntur red chilli, Cloves, Cardamom, Groundnut oil',
-    variantPrices: {
-      '250g': 399,
-      '500g': 779,
-      '1kg': 1499,
-      '2kg': 2899
-    }
+    variantPrices: { '250g': 109, '500g': 199, '1kg': 349, '2kg': 679 }
   },
   {
     id: 'karam-boondhi',
@@ -1615,254 +320,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 63,
     inStock: true,
     ingredients: 'Besan, Roasted peanuts, Cashews, Garlic cloves, Curry leaves, Red chilli, Salt',
-    variantPrices: {
-      '250g': 109,
-      '500g': 199,
-      '1kg': 349,
-      '2kg': 679
-    }
-  },
-
-  // --- TRADITIONAL PODIS (KARAM PODIS) ---
-  {
-    id: 'kandi-podi',
-    name: 'Kandi Podi (Andhra Gunpowder)',
-    teluguName: 'కంది పొడి (Parupu Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 449,
-    unit: 'kg',
-    tagline: 'Traditional roasted toor dal gunpowder for hot rice & ghee',
-    description: 'Stone-ground roasted toor dal and lentils seasoned with dry red chillies, fragrant cumin, garlic, and curry leaves. The classic Telugu soul food.',
-    badge: 'Hot Seller',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220647/bramarambika_foods/karam-boondhi.jpg',
-    taste: 'Nutty, Aromatic & Mildly Spiced',
-    rating: 5.0,
-    reviewCount: 44,
-    inStock: true,
-    ingredients: 'Roasted toor dal, Chana dal, Cumin, Garlic cloves, Guntur red chilli, Hing, Curry leaves, Salt, Cold-pressed oil',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
-  },
-  {
-    id: 'palli-karam',
-    name: 'Palli Karam (Roasted Peanut Podi)',
-    teluguName: 'పల్లి కారం / వేరుశెనగ కారప్పొడి',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Crispy roasted peanut garlic podi for idli, dosa & rice',
-    description: 'Farm peanuts slow-roasted to golden perfection, coarse-ground with fiery red chillies and whole cloves of garlic for an irresistible breakfast kick.',
-    badge: 'Breakfast Favorite',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220648/bramarambika_foods/karapusa.jpg',
-    taste: 'Crunchy, Nutty & Spicy',
-    rating: 4.9,
-    reviewCount: 38,
-    inStock: true,
-    ingredients: 'Slow-roasted peanuts, Dry red chillies, Garlic cloves, Cumin seeds, Rock salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'nuvvula-karam',
-    name: 'Nuvvula Karam (Roasted Sesame Podi)',
-    teluguName: 'నువ్వుల కారం పొడి (Sesame Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Roasted sesame & garlic gunpowder for health & authentic taste',
-    description: 'Rich desi sesame seeds dry-roasted until fragrant and pounded with sun-dried red chillies and garlic. Packed with natural calcium and authentic Telugu flavour.',
-    badge: 'Iron & Calcium Rich',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220656/bramarambika_foods/savouries.jpg',
-    taste: 'Earthy, Rich & Warming',
-    rating: 4.9,
-    reviewCount: 31,
-    inStock: true,
-    ingredients: 'Desi sesame seeds (nuvvulu), Guntur red chillies, Roasted garlic, Cumin, Salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'kobbari-karam',
-    name: 'Kobbari Karam (Coconut Garlic Podi)',
-    teluguName: 'కొబ్బరి కారం (Kobbari Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Toasted coconut & garlic spice powder for hot rice & tiffins',
-    description: 'Premium dried coconut slow-toasted to a golden hue and pounded with crispy garlic and fiery Guntur chillies. Adds an unmatched aromatic crunch to every meal.',
-    badge: 'Diviseema Classic',
-    image: '/images/kobbari-karam.jpg',
-    taste: 'Sweet, Savory & Spicy',
-    rating: 5.0,
-    reviewCount: 52,
-    inStock: true,
-    ingredients: 'Dry grated coconut (kobbari), Roasted garlic cloves, Dry red chillies, Cumin, Rock salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'flaxseed-garlic-podi',
-    name: 'Flaxseed Garlic Podi (Avisa Ginjala Karam)',
-    teluguName: 'అవిస గింజల వెల్లుల్లి కారం',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Nutrient-rich roasted flaxseed & garlic health podi',
-    description: 'Omega-3 and fiber-packed flaxseeds roasted and hand-pounded with crushed garlic, roasted cumin, and red chillies. Guilt-free traditional wellness in every spoonful.',
-    badge: 'Omega-3 Superfood',
-    image: '/images/flaxseed-garlic-podi.jpg',
-    taste: 'Nutty, Zesty & Heart-Healthy',
-    rating: 4.8,
-    reviewCount: 29,
-    inStock: true,
-    ingredients: 'Roasted golden flaxseeds (avisa ginjalu), Garlic cloves, Cumin, Red chilli, Curry leaves, Salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'chicken-karappodi',
-    name: 'Chicken Karappodi',
-    teluguName: 'చికెన్ కారప్పొడి (Chicken Karappodi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1099,
-    unit: 'kg',
-    tagline: 'Crispy roasted shredded chicken in fiery Andhra podi',
-    description: 'Tender chicken dried and slow-roasted until crisply savoury, then blended with home-ground Andhra spices, roasted garlic, and fiery red chillies. Signature kitchen masterpiece.',
-    badge: 'Signature Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Fiery, Savoury & Crispy Meat Crunch',
-    rating: 5.0,
-    reviewCount: 56,
-    inStock: true,
-    ingredients: 'Farm-fresh boneless chicken, Ginger garlic, Red chilli, Roasted coriander seeds, Cloves, Cinnamon, Curry leaves, Cold-pressed oil',
-    variantPrices: {
-      '250g': 299,
-      '500g': 579,
-      '1kg': 1099,
-      '2kg': 2099
-    }
-  },
-  {
-    id: 'prawns-karam-podi',
-    name: 'Prawns Karam Podi',
-    teluguName: 'రొయ్యల కారం పొడి (Prawns Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1299,
-    unit: 'kg',
-    tagline: 'Coastal Diviseema prawns roasted with fiery garlic spices',
-    description: 'Authentic coastal prawns cleaned and roasted crisp, then pounded with whole roasted spices, garlic, and fiery chillies. Pairs heavenly with steaming rice and ghee.',
-    badge: 'Coastal Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220654/bramarambika_foods/prawn-pickle.jpg',
-    taste: 'Coastal Rich, Smoky & Fiery',
-    rating: 5.0,
-    reviewCount: 47,
-    inStock: true,
-    ingredients: 'Fresh coastal prawns, Diviseema spice blend, Garlic, Roasted cumin, Coriander, Red chilli, Pure oil',
-    variantPrices: {
-      '250g': 349,
-      '500g': 679,
-      '1kg': 1299,
-      '2kg': 2499
-    }
-  },
-  {
-    id: 'fish-karam-podi',
-    name: 'Fish Karam Podi',
-    teluguName: 'చేపల కారం పొడి (Fish Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 999,
-    unit: 'kg',
-    tagline: 'Boneless spiced fish slow-roasted into aromatic karam',
-    description: 'Delicate boneless fish seasoned and dehydrated to crispy perfection, stone-ground with roasted curry leaves, crushed pepper, garlic, and Andhra spices.',
-    badge: 'Fresh Catch',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220652/bramarambika_foods/nonveg-pickles.jpg',
-    taste: 'Rich, Spiced & Herbaceous',
-    rating: 4.8,
-    reviewCount: 26,
-    inStock: true,
-    ingredients: 'Fresh boneless river fish, Crushed black pepper, Roasted curry leaves, Garlic, Red chilli, Fenugreek, Oil',
-    variantPrices: {
-      '250g': 279,
-      '500g': 529,
-      '1kg': 999,
-      '2kg': 1929
-    }
-  },
-  {
-    id: 'dry-fish-karam',
-    name: 'Dry Fish Karam (Endu Chepala Karam)',
-    teluguName: 'ఎండు చేపల కారం (Endu Chepala Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 899,
-    unit: 'kg',
-    tagline: 'Traditional coastal sun-dried fish with roasted garlic tadka',
-    description: 'Traditional village style sun-dried coastal fish carefully roasted with golden garlic cloves, red chillies, and cumin for the nostalgic pungent rustic Andhra taste.',
-    badge: 'Grandma Heritage',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220662/bramarambika_foods/veg-pickles.jpg',
-    taste: 'Pungent, Earthy & Coastal Fiery',
-    rating: 4.9,
-    reviewCount: 35,
-    inStock: true,
-    ingredients: 'Sun-dried coastal fish (Nethallu), Roasted garlic cloves, Guntur red chilli, Cumin, Mustard, Cold-pressed oil',
-    variantPrices: {
-      '250g': 249,
-      '500g': 479,
-      '1kg': 899,
-      '2kg': 1749
-    }
-  },
-  {
-    id: 'mutton-karam-podi',
-    name: 'Mutton Karam Podi',
-    teluguName: 'మటన్ కారప్పొడి (Mutton Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1499,
-    unit: 'kg',
-    tagline: 'Royal boneless mutton roasted dry into fine aromatic karam',
-    description: 'Choice cuts of boneless mutton slow-simmered, crisped, and pounded with whole royal Andhra spices, garlic, and fiery red chillies. The crown jewel of Telugu non-veg powders.',
-    badge: 'Royal Feast',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Deep Meat Richness & Bold Spice',
-    rating: 5.0,
-    reviewCount: 39,
-    inStock: true,
-    ingredients: 'Tender boneless mutton, Royal garam masala, Roasted garlic, Guntur red chilli, Cloves, Cardamom, Groundnut oil',
-    variantPrices: {
-      '250g': 399,
-      '500g': 779,
-      '1kg': 1499,
-      '2kg': 2899
-    }
+    variantPrices: { '250g': 109, '500g': 199, '1kg': 349, '2kg': 679 }
   },
   {
     id: 'bellam-gavvalu',
@@ -1881,15 +339,8 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 38,
     inStock: true,
     ingredients: 'Wheat flour, Fine semolina, Organic jaggery, Ghee, Green cardamom, Oil',
-    variantPrices: {
-      '250g': 109,
-      '500g': 199,
-      '1kg': 349,
-      '2kg': 679
-    }
+    variantPrices: { '250g': 109, '500g': 199, '1kg': 349, '2kg': 679 }
   },
-
-  // --- TRADITIONAL PODIS (KARAM PODIS) ---
   {
     id: 'kandi-podi',
     name: 'Kandi Podi (Andhra Gunpowder)',
@@ -1901,250 +352,7 @@ export const INITIAL_PRODUCTS = [
     tagline: 'Traditional roasted toor dal gunpowder for hot rice & ghee',
     description: 'Stone-ground roasted toor dal and lentils seasoned with dry red chillies, fragrant cumin, garlic, and curry leaves. The classic Telugu soul food.',
     badge: 'Hot Seller',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220647/bramarambika_foods/karam-boondhi.jpg',
-    taste: 'Nutty, Aromatic & Mildly Spiced',
-    rating: 5.0,
-    reviewCount: 44,
-    inStock: true,
-    ingredients: 'Roasted toor dal, Chana dal, Cumin, Garlic cloves, Guntur red chilli, Hing, Curry leaves, Salt, Cold-pressed oil',
-    variantPrices: {
-      '250g': 129,
-      '500g': 249,
-      '1kg': 449,
-      '2kg': 869
-    }
-  },
-  {
-    id: 'palli-karam',
-    name: 'Palli Karam (Roasted Peanut Podi)',
-    teluguName: 'పల్లి కారం / వేరుశెనగ కారప్పొడి',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Crispy roasted peanut garlic podi for idli, dosa & rice',
-    description: 'Farm peanuts slow-roasted to golden perfection, coarse-ground with fiery red chillies and whole cloves of garlic for an irresistible breakfast kick.',
-    badge: 'Breakfast Favorite',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220648/bramarambika_foods/karapusa.jpg',
-    taste: 'Crunchy, Nutty & Spicy',
-    rating: 4.9,
-    reviewCount: 38,
-    inStock: true,
-    ingredients: 'Slow-roasted peanuts, Dry red chillies, Garlic cloves, Cumin seeds, Rock salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'nuvvula-karam',
-    name: 'Nuvvula Karam (Roasted Sesame Podi)',
-    teluguName: 'నువ్వుల కారం పొడి (Sesame Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 479,
-    unit: 'kg',
-    tagline: 'Roasted sesame & garlic gunpowder for health & authentic taste',
-    description: 'Rich desi sesame seeds dry-roasted until fragrant and pounded with sun-dried red chillies and garlic. Packed with natural calcium and authentic Telugu flavour.',
-    badge: 'Iron & Calcium Rich',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220656/bramarambika_foods/savouries.jpg',
-    taste: 'Earthy, Rich & Warming',
-    rating: 4.9,
-    reviewCount: 31,
-    inStock: true,
-    ingredients: 'Desi sesame seeds (nuvvulu), Guntur red chillies, Roasted garlic, Cumin, Salt',
-    variantPrices: {
-      '250g': 139,
-      '500g': 259,
-      '1kg': 479,
-      '2kg': 919
-    }
-  },
-  {
-    id: 'kobbari-karam',
-    name: 'Kobbari Karam (Coconut Garlic Podi)',
-    teluguName: 'కొబ్బరి కారం (Kobbari Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Toasted coconut & garlic spice powder for hot rice & tiffins',
-    description: 'Premium dried coconut slow-toasted to a golden hue and pounded with crispy garlic and fiery Guntur chillies. Adds an unmatched aromatic crunch to every meal.',
-    badge: 'Diviseema Classic',
-    image: '/images/kobbari-karam.jpg',
-    taste: 'Sweet, Savory & Spicy',
-    rating: 5.0,
-    reviewCount: 52,
-    inStock: true,
-    ingredients: 'Dry grated coconut (kobbari), Roasted garlic cloves, Dry red chillies, Cumin, Rock salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'flaxseed-garlic-podi',
-    name: 'Flaxseed Garlic Podi (Avisa Ginjala Karam)',
-    teluguName: 'అవిస గింజల వెల్లుల్లి కారం',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 499,
-    unit: 'kg',
-    tagline: 'Nutrient-rich roasted flaxseed & garlic health podi',
-    description: 'Omega-3 and fiber-packed flaxseeds roasted and hand-pounded with crushed garlic, roasted cumin, and red chillies. Guilt-free traditional wellness in every spoonful.',
-    badge: 'Omega-3 Superfood',
-    image: '/images/flaxseed-garlic-podi.jpg',
-    taste: 'Nutty, Zesty & Heart-Healthy',
-    rating: 4.8,
-    reviewCount: 29,
-    inStock: true,
-    ingredients: 'Roasted golden flaxseeds (avisa ginjalu), Garlic cloves, Cumin, Red chilli, Curry leaves, Salt',
-    variantPrices: {
-      '250g': 149,
-      '500g': 279,
-      '1kg': 499,
-      '2kg': 959
-    }
-  },
-  {
-    id: 'chicken-karappodi',
-    name: 'Chicken Karappodi',
-    teluguName: 'చికెన్ కారప్పొడి (Chicken Karappodi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1099,
-    unit: 'kg',
-    tagline: 'Crispy roasted shredded chicken in fiery Andhra podi',
-    description: 'Tender chicken dried and slow-roasted until crisply savoury, then blended with home-ground Andhra spices, roasted garlic, and fiery red chillies. Signature kitchen masterpiece.',
-    badge: 'Signature Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Fiery, Savoury & Crispy Meat Crunch',
-    rating: 5.0,
-    reviewCount: 56,
-    inStock: true,
-    ingredients: 'Farm-fresh boneless chicken, Ginger garlic, Red chilli, Roasted coriander seeds, Cloves, Cinnamon, Curry leaves, Cold-pressed oil',
-    variantPrices: {
-      '250g': 299,
-      '500g': 579,
-      '1kg': 1099,
-      '2kg': 2099
-    }
-  },
-  {
-    id: 'prawns-karam-podi',
-    name: 'Prawns Karam Podi',
-    teluguName: 'రొయ్యల కారం పొడి (Prawns Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1299,
-    unit: 'kg',
-    tagline: 'Coastal Diviseema prawns roasted with fiery garlic spices',
-    description: 'Authentic coastal prawns cleaned and roasted crisp, then pounded with whole roasted spices, garlic, and fiery chillies. Pairs heavenly with steaming rice and ghee.',
-    badge: 'Coastal Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220654/bramarambika_foods/prawn-pickle.jpg',
-    taste: 'Coastal Rich, Smoky & Fiery',
-    rating: 5.0,
-    reviewCount: 47,
-    inStock: true,
-    ingredients: 'Fresh coastal prawns, Diviseema spice blend, Garlic, Roasted cumin, Coriander, Red chilli, Pure oil',
-    variantPrices: {
-      '250g': 349,
-      '500g': 679,
-      '1kg': 1299,
-      '2kg': 2499
-    }
-  },
-  {
-    id: 'fish-karam-podi',
-    name: 'Fish Karam Podi',
-    teluguName: 'చేపల కారం పొడి (Fish Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 999,
-    unit: 'kg',
-    tagline: 'Boneless spiced fish slow-roasted into aromatic karam',
-    description: 'Delicate boneless fish seasoned and dehydrated to crispy perfection, stone-ground with roasted curry leaves, crushed pepper, garlic, and Andhra spices.',
-    badge: 'Fresh Catch',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220652/bramarambika_foods/nonveg-pickles.jpg',
-    taste: 'Rich, Spiced & Herbaceous',
-    rating: 4.8,
-    reviewCount: 26,
-    inStock: true,
-    ingredients: 'Fresh boneless river fish, Crushed black pepper, Roasted curry leaves, Garlic, Red chilli, Fenugreek, Oil',
-    variantPrices: {
-      '250g': 279,
-      '500g': 529,
-      '1kg': 999,
-      '2kg': 1929
-    }
-  },
-  {
-    id: 'dry-fish-karam',
-    name: 'Dry Fish Karam (Endu Chepala Karam)',
-    teluguName: 'ఎండు చేపల కారం (Endu Chepala Karam)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 899,
-    unit: 'kg',
-    tagline: 'Traditional coastal sun-dried fish with roasted garlic tadka',
-    description: 'Traditional village style sun-dried coastal fish carefully roasted with golden garlic cloves, red chillies, and cumin for the nostalgic pungent rustic Andhra taste.',
-    badge: 'Grandma Heritage',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220662/bramarambika_foods/veg-pickles.jpg',
-    taste: 'Pungent, Earthy & Coastal Fiery',
-    rating: 4.9,
-    reviewCount: 35,
-    inStock: true,
-    ingredients: 'Sun-dried coastal fish (Nethallu), Roasted garlic cloves, Guntur red chilli, Cumin, Mustard, Cold-pressed oil',
-    variantPrices: {
-      '250g': 249,
-      '500g': 479,
-      '1kg': 899,
-      '2kg': 1749
-    }
-  },
-  {
-    id: 'mutton-karam-podi',
-    name: 'Mutton Karam Podi',
-    teluguName: 'మటన్ కారప్పొడి (Mutton Karam Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 1499,
-    unit: 'kg',
-    tagline: 'Royal boneless mutton roasted dry into fine aromatic karam',
-    description: 'Choice cuts of boneless mutton slow-simmered, crisped, and pounded with whole royal Andhra spices, garlic, and fiery red chillies. The crown jewel of Telugu non-veg powders.',
-    badge: 'Royal Feast',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
-    taste: 'Deep Meat Richness & Bold Spice',
-    rating: 5.0,
-    reviewCount: 39,
-    inStock: true,
-    ingredients: 'Tender boneless mutton, Royal garam masala, Roasted garlic, Guntur red chilli, Cloves, Cardamom, Groundnut oil',
-    variantPrices: {
-      '250g': 399,
-      '500g': 779,
-      '1kg': 1499,
-      '2kg': 2899
-    }
-  }
-,
-
-  // --- TRADITIONAL PODIS (KARAM PODIS) ---
-  {
-    id: 'kandi-podi',
-    name: 'Kandi Podi (Andhra Gunpowder)',
-    teluguName: 'కంది పొడి (Parupu Podi)',
-    category: 'podis',
-    categoryLabel: 'Traditional Podis',
-    pricePerKg: 449,
-    unit: 'kg',
-    tagline: 'Traditional roasted toor dal gunpowder for hot rice & ghee',
-    description: 'Stone-ground roasted toor dal and lentils seasoned with dry red chillies, fragrant cumin, garlic, and curry leaves. The classic Telugu soul food.',
-    badge: 'Hot Seller',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220647/bramarambika_foods/karam-boondhi.jpg',
+    image: "https://res.cloudinary.com/z2iepqai/image/upload/v1795349686/bramarambika_foods/podis/kandi-podi.jpg",
     taste: 'Nutty, Aromatic & Mildly Spiced',
     rating: 5.0,
     reviewCount: 44,
@@ -2163,7 +371,7 @@ export const INITIAL_PRODUCTS = [
     tagline: 'Crispy roasted peanut garlic podi for idli, dosa & rice',
     description: 'Farm peanuts slow-roasted to golden perfection, coarse-ground with fiery red chillies and whole cloves of garlic for an irresistible breakfast kick.',
     badge: 'Breakfast Favorite',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220648/bramarambika_foods/karapusa.jpg',
+    image: "https://res.cloudinary.com/z2iepqai/image/upload/v1795349688/bramarambika_foods/podis/palli-karam.png",
     taste: 'Crunchy, Nutty & Spicy',
     rating: 4.9,
     reviewCount: 38,
@@ -2182,7 +390,7 @@ export const INITIAL_PRODUCTS = [
     tagline: 'Roasted sesame & garlic gunpowder for health & authentic taste',
     description: 'Rich desi sesame seeds dry-roasted until fragrant and pounded with sun-dried red chillies and garlic. Packed with natural calcium and authentic Telugu flavour.',
     badge: 'Iron & Calcium Rich',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220656/bramarambika_foods/savouries.jpg',
+    image: "https://res.cloudinary.com/z2iepqai/image/upload/v1795349689/bramarambika_foods/podis/nuvvula-karam.jpg",
     taste: 'Earthy, Rich & Warming',
     rating: 4.9,
     reviewCount: 31,
@@ -2201,7 +409,7 @@ export const INITIAL_PRODUCTS = [
     tagline: 'Toasted coconut & garlic spice powder for hot rice & tiffins',
     description: 'Premium dried coconut slow-toasted to a golden hue and pounded with crispy garlic and fiery Guntur chillies. Adds an unmatched aromatic crunch to every meal.',
     badge: 'Diviseema Classic',
-    image: '/images/kobbari-karam.jpg',
+    image: "https://res.cloudinary.com/z2iepqai/image/upload/v1795349417/bramarambika_foods/podis/kobbari-karam.jpg",
     taste: 'Sweet, Savory & Spicy',
     rating: 5.0,
     reviewCount: 52,
@@ -2220,7 +428,7 @@ export const INITIAL_PRODUCTS = [
     tagline: 'Nutrient-rich roasted flaxseed & garlic health podi',
     description: 'Omega-3 and fiber-packed flaxseeds roasted and hand-pounded with crushed garlic, roasted cumin, and red chillies. Guilt-free traditional wellness in every spoonful.',
     badge: 'Omega-3 Superfood',
-    image: '/images/flaxseed-garlic-podi.jpg',
+    image: "https://res.cloudinary.com/z2iepqai/image/upload/v1795349691/bramarambika_foods/podis/flaxseed-garlic-podi.jpg",
     taste: 'Nutty, Zesty & Heart-Healthy',
     rating: 4.8,
     reviewCount: 29,
@@ -2239,7 +447,7 @@ export const INITIAL_PRODUCTS = [
     tagline: 'Crispy roasted shredded chicken in fiery Andhra podi',
     description: 'Tender chicken dried and slow-roasted until crisply savoury, then blended with home-ground Andhra spices, roasted garlic, and fiery red chillies. Signature kitchen masterpiece.',
     badge: 'Signature Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
+    image: "https://res.cloudinary.com/z2iepqai/image/upload/v1795349692/bramarambika_foods/podis/chicken-karappodi.jpg",
     taste: 'Fiery, Savoury & Crispy Meat Crunch',
     rating: 5.0,
     reviewCount: 56,
@@ -2258,7 +466,7 @@ export const INITIAL_PRODUCTS = [
     tagline: 'Coastal Diviseema prawns roasted with fiery garlic spices',
     description: 'Authentic coastal prawns cleaned and roasted crisp, then pounded with whole roasted spices, garlic, and fiery chillies. Pairs heavenly with steaming rice and ghee.',
     badge: 'Coastal Special',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220654/bramarambika_foods/prawn-pickle.jpg',
+    image: "https://res.cloudinary.com/z2iepqai/image/upload/v1795349693/bramarambika_foods/podis/prawns-karam-podi.jpg",
     taste: 'Coastal Rich, Smoky & Fiery',
     rating: 5.0,
     reviewCount: 47,
@@ -2277,7 +485,7 @@ export const INITIAL_PRODUCTS = [
     tagline: 'Boneless spiced fish slow-roasted into aromatic karam',
     description: 'Delicate boneless fish seasoned and dehydrated to crispy perfection, stone-ground with roasted curry leaves, crushed pepper, garlic, and Andhra spices.',
     badge: 'Fresh Catch',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220652/bramarambika_foods/nonveg-pickles.jpg',
+    image: "https://res.cloudinary.com/z2iepqai/image/upload/v1795349693/bramarambika_foods/podis/fish-karam-podi.jpg",
     taste: 'Rich, Spiced & Herbaceous',
     rating: 4.8,
     reviewCount: 26,
@@ -2296,7 +504,7 @@ export const INITIAL_PRODUCTS = [
     tagline: 'Traditional coastal sun-dried fish with roasted garlic tadka',
     description: 'Traditional village style sun-dried coastal fish carefully roasted with golden garlic cloves, red chillies, and cumin for the nostalgic pungent rustic Andhra taste.',
     badge: 'Grandma Heritage',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220662/bramarambika_foods/veg-pickles.jpg',
+    image: "https://res.cloudinary.com/z2iepqai/image/upload/v1795349694/bramarambika_foods/podis/dry-fish-karam.jpg",
     taste: 'Pungent, Earthy & Coastal Fiery',
     rating: 4.9,
     reviewCount: 35,
@@ -2315,7 +523,7 @@ export const INITIAL_PRODUCTS = [
     tagline: 'Royal boneless mutton roasted dry into fine aromatic karam',
     description: 'Choice cuts of boneless mutton slow-simmered, crisped, and pounded with whole royal Andhra spices, garlic, and fiery red chillies. The crown jewel of Telugu non-veg powders.',
     badge: 'Royal Feast',
-    image: 'https://res.cloudinary.com/z2iepqai/image/upload/v1792220639/bramarambika_foods/chicken-pickle.jpg',
+    image: "https://res.cloudinary.com/z2iepqai/image/upload/v1795349695/bramarambika_foods/podis/mutton-karam-podi.jpg",
     taste: 'Deep Meat Richness & Bold Spice',
     rating: 5.0,
     reviewCount: 39,

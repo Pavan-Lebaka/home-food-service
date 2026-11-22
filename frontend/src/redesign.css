@@ -88,7 +88,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* Sections and category photography */
 .collections-showcase-section, .annapurna-catalog-section, .section-story, .why-us-section, .final-cta-section, .delicacy-3d-showcase-section { padding-block: clamp(60px, 7vw, 92px); }
 .collections-showcase-section { background: #fbf9f4; }
-.collections-header, .catalog-header-block { max-width: 1120px; margin: 0 auto 35px; }
+.collections-header, .catalog-header-block { width: 100%; max-width: 100%; margin: 0 0 32px 0; }
 .collections-header { text-align: left; }
 .catalog-header-block { text-align: left; }
 .collection-pill-tag, .section-pre-pill, .section-pill-tag { width: fit-content; color: #654718; background: transparent; border: 0; border-radius: 0; padding: 0 0 8px; font-size: 11px; letter-spacing: .045em; text-transform: none; }
@@ -1081,7 +1081,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .annapurna-category-nav {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 18px;
 }
@@ -1522,4 +1522,179 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .quick-tag-chip {
     flex-shrink: 0;
   }
+}
+
+
+/* ========================================================
+   HERO MEDIA SHOWCASE (Cinematic Video & Authentic Motion)
+   ======================================================== */
+.hero-media-showcase-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+}
+
+.showcase-slide-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: scale(0.975);
+}
+
+.showcase-slide-layer.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.showcase-frame-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(68, 54, 40, 0.18);
+  box-shadow: 0 16px 36px rgba(48, 39, 31, 0.13), 0 3px 8px rgba(48, 39, 31, 0.06);
+  background: #1e1510;
+}
+
+.showcase-video-element {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.showcase-poster-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  animation: ken-burns 14s infinite alternate ease-in-out;
+}
+
+@keyframes ken-burns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.06) translate(-1%, -0.5%); }
+}
+
+.showcase-vignette-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 14, 10, 0.12) 0%, rgba(20, 14, 10, 0.25) 50%, rgba(18, 12, 8, 0.82) 100%);
+  z-index: 2;
+}
+
+.showcase-light-sweep {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 75% 25%, rgba(245, 218, 162, 0.22) 0%, transparent 60%);
+  z-index: 2;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.showcase-floating-hud {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.showcase-heritage-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(168, 58, 36, 0.92);
+  backdrop-filter: blur(8px);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  width: fit-content;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.hud-sparkle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f5daa2;
+  box-shadow: 0 0 6px #f5daa2;
+}
+
+.hud-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.65);
+  margin: 0;
+}
+
+.hud-highlights-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.hud-highlight-chip {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  color: #fdfaf4;
+  font-weight: 550;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.showcase-stamp-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(245, 218, 162, 0.7);
+  background: rgba(28, 20, 15, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #f5daa2;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.stamp-tradition-text {
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.stamp-sub-text {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
 }
