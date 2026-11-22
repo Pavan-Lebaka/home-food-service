@@ -336,6 +336,7 @@ export default function ProductManagement() {
             className="pm-select"
           >
             <option value="all">All Categories</option>
+            <option value="podis">Traditional Podis (Karam Podis)</option>
             <option value="non-veg-pickles">Non-Veg Pickles</option>
             <option value="veg-pickles">Veg Pickles</option>
             <option value="pindi-vantalu">Pindi Vantalu (Sweets & Snacks)</option>
@@ -421,7 +422,8 @@ export default function ProductManagement() {
                   {/* Category */}
                   <td>
                     <span className={`pm-cat-badge ${p.category}`}>
-                      {p.category === 'non-veg-pickles' ? '🍗 Non-Veg' :
+                      {p.category === 'podis' ? '🌶️ Traditional Podi' :
+                       p.category === 'non-veg-pickles' ? '🍗 Non-Veg' :
                        p.category === 'veg-pickles' ? '🥬 Veg Pickle' : '🪔 Sweets & Snacks'}
                     </span>
                   </td>
@@ -546,6 +548,7 @@ export default function ProductManagement() {
                     value={newForm.category}
                     onChange={(e) => setNewForm({ ...newForm, category: e.target.value })}
                   >
+                    <option value="podis">Traditional Podis (Karam Podis)</option>
                     <option value="veg-pickles">Veg Pickles</option>
                     <option value="non-veg-pickles">Non-Veg Pickles</option>
                     <option value="pindi-vantalu">Pindi Vantalu (Sweets & Snacks)</option>
@@ -731,6 +734,18 @@ export default function ProductManagement() {
               </div>
 
               <div className="pm-form-row">
+                <div className="pm-form-group">
+                  <label>Category</label>
+                  <select
+                    value={editingProduct.category}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, category: e.target.value })}
+                  >
+                    <option value="podis">Traditional Podis (Karam Podis)</option>
+                    <option value="veg-pickles">Veg Pickles</option>
+                    <option value="non-veg-pickles">Non-Veg Pickles</option>
+                    <option value="pindi-vantalu">Pindi Vantalu (Sweets & Snacks)</option>
+                  </select>
+                </div>
                 <div className="pm-form-group">
                   <label>Price per Kg (₹)</label>
                   <input

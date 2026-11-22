@@ -1193,6 +1193,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   box-shadow: 0 6px 20px rgba(140, 46, 27, 0.32);
 }
 
+.category-nav-card.is-active.cat-podis {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+  box-shadow: 0 6px 20px rgba(180, 83, 9, 0.32);
+}
+
 .category-nav-card.is-active.cat-nonveg {
   background: linear-gradient(135deg, #a82010 0%, #c93820 100%);
   box-shadow: 0 6px 20px rgba(168, 32, 16, 0.32);

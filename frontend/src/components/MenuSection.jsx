@@ -13,15 +13,21 @@ import {
   X,
   Cookie,
   Check,
-  RotateCcw
+  RotateCcw,
+  UtensilsCrossed
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 const CATEGORY_META = {
   all: {
     icon: Sparkles,
-    badgeText: 'Curated 18 Recipes',
+    badgeText: 'Curated 28 Recipes',
     badgeClass: 'cat-all'
+  },
+  podis: {
+    icon: UtensilsCrossed,
+    badgeText: 'Stone-Ground Podis',
+    badgeClass: 'cat-podis'
   },
   'non-veg-pickles': {
     icon: Flame,
@@ -41,12 +47,13 @@ const CATEGORY_META = {
 };
 
 const QUICK_SEARCH_CHIPS = [
+  { label: 'Kandi Podi', query: 'Kandi Podi' },
   { label: 'Avakaya', query: 'Avakaya' },
   { label: 'Chicken Pickle', query: 'Chicken' },
+  { label: 'Kobbari Karam', query: 'Kobbari' },
   { label: 'Gongura', query: 'Gongura' },
   { label: 'Ariselu', query: 'Ariselu' },
-  { label: 'Pappu Chekkalu', query: 'Chekkalu' },
-  { label: 'Sunnundalu', query: 'Sunnundalu' }
+  { label: 'Chekkalu', query: 'Chekkalu' }
 ];
 
 export default function MenuSection({ onAddToCart, onOpenDetails, activeCategory, setActiveCategory }) {
@@ -68,6 +75,7 @@ export default function MenuSection({ onAddToCart, onOpenDetails, activeCategory
     return 0;
   });
 
+  const podis = filteredProducts.filter(p => p.category === 'podis');
   const nonVegPickles = filteredProducts.filter(p => p.category === 'non-veg-pickles');
   const vegPickles = filteredProducts.filter(p => p.category === 'veg-pickles');
   const pindiVantalu = filteredProducts.filter(p => p.category === 'pindi-vantalu');
@@ -138,6 +146,9 @@ export default function MenuSection({ onAddToCart, onOpenDetails, activeCategory
               const isActive = activeCategory === cat.id;
               const meta = CATEGORY_META[cat.id] || CATEGORY_META.all;
               const Icon = meta.icon;
+              const catCount = cat.id === 'all'
+                ? (products || []).length
+                : (products || []).filter(p => p.category === cat.id).length || cat.count;
               return (
                 <button
                   key={cat.id}
@@ -155,7 +166,7 @@ export default function MenuSection({ onAddToCart, onOpenDetails, activeCategory
                     <span className="category-label-title">{cat.label}</span>
                     <span className="category-meta-subtitle">{meta.badgeText}</span>
                   </div>
-                  <span className="category-count-pill">{cat.count}</span>
+                  <span className="category-count-pill">{catCount}</span>
                 </button>
               );
             })}
@@ -293,7 +304,23 @@ export default function MenuSection({ onAddToCart, onOpenDetails, activeCategory
         ) : (
           /* Grouped Shelves View (when all categories and no search) */
           <div className="catalog-shelves-container">
-            {/* 1. NON-VEG PICKLES SHELF */}
+            {/* 1. TRADITIONAL PODIS SHELF */}
+            {podis.length > 0 && (
+              <ProductShelf
+                title={t('traditionalPodis')}
+                subtitle={t('podisSubtitle')}
+                badgeIcon={UtensilsCrossed}
+                badgeText={t('authenticGunpowder')}
+                badgeColor="#D97706"
+                products={podis}
+                onAddToCart={onAddToCart}
+                onOpenDetails={onOpenDetails}
+                onViewCategory={() => setActiveCategory('podis')}
+                viewCategoryText={t('viewCategory')}
+              />
+            )}
+
+            {/* 2. NON-VEG PICKLES SHELF */}
             {nonVegPickles.length > 0 && (
               <ProductShelf
                 title={t('nonVegPickles')}

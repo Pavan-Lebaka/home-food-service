@@ -1269,6 +1269,7 @@
   font-weight: 700;
 }
 
+.pm-cat-badge.podis { background: #FFEDD5; color: #C2410C; }
 .pm-cat-badge.non-veg-pickles { background: #FEE2E2; color: #991B1B; }
 .pm-cat-badge.veg-pickles { background: #ECFDF5; color: #065F46; }
 .pm-cat-badge.pindi-vantalu { background: #FEF3C7; color: #92400E; }

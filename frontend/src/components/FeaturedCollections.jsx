@@ -19,6 +19,7 @@ export default function FeaturedCollections({ onSelectCategory }) {
           {FEATURED_COLLECTIONS.map((collection, index) => {
             const target = collection.categoryTarget || collection.id;
             const titleMap = {
+              'podis': { title: t('colPodisTitle'), sub: t('colPodisSub') },
               'non-veg-pickles': { title: t('colNonVegTitle'), sub: t('colNonVegSub') },
               'veg-pickles': { title: t('colVegTitle'), sub: t('colVegSub') },
               'pindi-vantalu': { title: t('colSweetsTitle'), sub: t('colSweetsSub') },
