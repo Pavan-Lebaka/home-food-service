@@ -1,68 +1,22 @@
+import { timingSafeEqual, createHash } from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
 import { ApiError } from '../utils/ApiError.js';
 import { HTTP_STATUS } from '../constants/httpStatus.js';
-import { supabase } from '../config/supabase.js';
-import { db } from '../db/database.js';
 
 class AuthService {
   /**
-   * Authenticate admin user against DB & Supabase
+   * Authenticate the configured kitchen owner
    * @param {string} email 
    * @param {string} password 
    */
   async loginAdmin(email, password) {
-    const cleanEmail = (email || '').trim().toLowerCase();
-    const cleanPass = (password || '').trim();
-
-    // 1. Check Live Database seeded Admin Account (Verified via Bcrypt Hash)
-    const dbAdmin = db.findAdminByEmail(cleanEmail);
-    if (dbAdmin && db.verifyAdminPassword(dbAdmin, cleanPass)) {
-      const adminUser = {
-        id: dbAdmin.id,
-        email: dbAdmin.email,
-        name: dbAdmin.name || 'Bramarambika Kitchen Owner',
-        role: dbAdmin.role || 'superadmin',
-        isAdmin: true
-      };
-
-      const token = this.generateToken(adminUser);
-
-      return {
-        user: adminUser,
-        token,
-        expiresIn: env.JWT_EXPIRES_IN
-      };
-    }
-
-    // 2. Fallback to Supabase Auth user check if Supabase has confirmed email
-    if (supabase) {
-      try {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: cleanEmail,
-          password: cleanPass
-        });
-
-        if (!error && data?.user) {
-          const adminUser = {
-            id: data.user.id,
-            email: data.user.email,
-            name: data.user.user_metadata?.full_name || 'Bramarambika Kitchen Owner',
-            role: 'admin',
-            isAdmin: true
-          };
-
-          const token = this.generateToken(adminUser);
-
-          return {
-            user: adminUser,
-            token,
-            expiresIn: env.JWT_EXPIRES_IN
-          };
-        }
-      } catch (err) {
-        // Continue to unauthorized error
-      }
+    const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    const digest = value => createHash('sha256').update(value).digest();
+    if (env.ADMIN_EMAIL && env.ADMIN_PASSWORD && cleanEmail === env.ADMIN_EMAIL &&
+        typeof password === 'string' && timingSafeEqual(digest(password), digest(env.ADMIN_PASSWORD))) {
+      const user = { id: 'admin_primary_001', email: cleanEmail, name: 'Kitchen Owner', role: 'superadmin', isAdmin: true };
+      return { user, token: this.generateToken(user), expiresIn: env.JWT_EXPIRES_IN };
     }
 
     throw new ApiError(

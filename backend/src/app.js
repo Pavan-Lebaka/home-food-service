@@ -20,9 +20,7 @@ const corsOptions = {
     if (
       !origin ||
       env.isDev ||
-      env.CORS_ORIGIN.includes('*') ||
-      env.CORS_ORIGIN.includes(origin) ||
-      (typeof origin === 'string' && (origin.endsWith('.netlify.app') || origin.includes('localhost')))
+      env.CORS_ORIGIN.includes(origin)
     ) {
       return callback(null, true);
     }

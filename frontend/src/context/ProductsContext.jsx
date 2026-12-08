@@ -12,7 +12,7 @@ export function ProductsProvider({ children }) {
   const loadLiveProducts = useCallback(async () => {
     try {
       const data = await fetchProductsApi();
-      if (data && Array.isArray(data) && data.length > 0) {
+      if (Array.isArray(data)) {
         setProducts(data);
       }
     } catch (err) {

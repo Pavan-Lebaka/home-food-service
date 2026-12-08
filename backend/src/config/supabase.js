@@ -1,41 +1,34 @@
 import { createClient } from '@supabase/supabase-js';
 import { env } from './env.js';
+import { ApiError } from '../utils/ApiError.js';
 
-let supabaseClient = null;
+const client = env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY
+  ? createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+      db: { retry: false },
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: (url, options) => fetch(url, { ...options, signal: AbortSignal.timeout(5000) }) }
+    })
+  : null;
 
-if (env.SUPABASE_URL && env.SUPABASE_ANON_KEY) {
-  try {
-    supabaseClient = createClient(env.SUPABASE_URL, env.SUPABASE_ANON_KEY, {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false
-      }
-    });
-    console.log('[Supabase] Initialized client for', env.SUPABASE_URL);
-  } catch (error) {
-    console.error('[Supabase] Initialization failed:', error.message);
-  }
-} else {
-  console.warn('[Supabase] Credentials not provided; Supabase client skipped.');
+export function database() {
+  if (!client) throw new ApiError(503, 'The kitchen database is unavailable. Please try again later.');
+  return client;
 }
 
-export const supabase = supabaseClient;
+export async function readResult(query) {
+  const { data, error } = await query;
+  if (error) throw new ApiError(503, 'The kitchen database could not complete this request. Please retry.');
+  return data;
+}
 
-/**
- * Health check for Supabase database connection
- */
 export async function checkSupabaseHealth() {
-  if (!supabase) {
-    return { connected: false, reason: 'Supabase credentials missing' };
-  }
   try {
-    const { data, error } = await supabase.from('orders').select('id').limit(1);
-    if (error && error.code !== 'PGRST116') {
-      // Table might not exist yet, but connection is alive if code indicates database responded
-      return { connected: true, tableReady: false, message: error.message };
-    }
+    await Promise.all([
+      readResult(database().from('orders').select('id,request_hash,archived').limit(1)),
+      readResult(database().from('products').select('id,variant_prices').limit(1))
+    ]);
     return { connected: true, tableReady: true };
-  } catch (err) {
-    return { connected: false, reason: err.message };
+  } catch {
+    return { connected: false, tableReady: false };
   }
 }

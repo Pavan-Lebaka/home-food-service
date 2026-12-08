@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { loginAdminApi } from '../lib/api';
 import { BRAND_INFO } from '../constants/brand';
 import { Lock, Mail, ArrowLeft, AlertCircle, Loader2, ShieldCheck } from 'lucide-react';
@@ -7,7 +7,17 @@ export default function AdminLogin({ onLoginSuccess }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [wakingUp, setWakingUp] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+
+  useEffect(() => {
+    if (!loading) {
+      setWakingUp(false);
+      return;
+    }
+    const t = setTimeout(() => setWakingUp(true), 4000);
+    return () => clearTimeout(t);
+  }, [loading]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -106,7 +116,7 @@ export default function AdminLogin({ onLoginSuccess }) {
             {loading ? (
               <>
                 <Loader2 size={16} className="spin-icon" />
-                <span>Signing in...</span>
+                <span>{wakingUp ? 'Waking up kitchen server...' : 'Signing in...'}</span>
               </>
             ) : (
               <>

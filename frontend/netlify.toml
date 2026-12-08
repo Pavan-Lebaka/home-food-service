@@ -4,6 +4,7 @@
 
 [build.environment]
   VITE_BACKEND_URL = "https://bramarambika-backend.onrender.com/api"
+  VITE_UPI_ID = "pavan.naga7@ybl"
 
 [[redirects]]
   from = "/*"

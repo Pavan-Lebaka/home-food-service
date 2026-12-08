@@ -1,3 +1,4 @@
+import { requireAdmin } from '../middlewares/auth.middleware.js';
 import { Router } from 'express';
 import cloudinary, { isCloudinaryConfigured } from '../config/cloudinary.js';
 import { ApiResponse } from '../utils/ApiResponse.js';
@@ -12,7 +13,7 @@ const router = Router();
  * Handles base64 or dataURL image uploads from admin panel
  * Uploads directly to Cloudinary CDN for persistent public HTTPS URLs
  */
-router.post('/', asyncHandler(async (req, res) => {
+router.post('/', requireAdmin, asyncHandler(async (req, res) => {
   const { image, name } = req.body;
 
   if (!image) {

@@ -43,7 +43,7 @@ export function generateWhatsAppOrderMessage(cartItems, customerDetails = {}) {
   message += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
   message += `💰 *Items Subtotal:* ₹${itemsSubtotal.toLocaleString('en-IN')}\n`;
   message += `📦 *Delivery Fee:* ${deliveryText}\n`;
-  message += `💳 *Payment:* Official Kitchen UPI (7793910819@ybl)\n`;
+  message += `💳 *Payment:* Awaiting kitchen confirmation\n`;
   message += `💰 *Total Amount:* ₹${grandTotal.toLocaleString('en-IN')}\n`;
   message += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
 

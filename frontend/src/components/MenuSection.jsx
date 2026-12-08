@@ -107,7 +107,7 @@ export default function MenuSection({ onAddToCart, onOpenDetails, activeCategory
             <span className="eyebrow-sparkle-dot" aria-hidden="true" />
             <span className="eyebrow-text">{t('farmHomeFresh')}</span>
             <span className="eyebrow-divider" aria-hidden="true">•</span>
-            <span className="eyebrow-count-badge">18 Handcrafted Recipes</span>
+            <span className="eyebrow-count-badge">{(products || []).length} Handcrafted Recipes</span>
           </div>
 
           {/* Title */}

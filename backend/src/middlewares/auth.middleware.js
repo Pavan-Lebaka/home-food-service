@@ -16,7 +16,7 @@ export const requireAdmin = (req, res, next) => {
     }
 
     const decoded = jwt.verify(token, env.JWT_SECRET);
-    if (!decoded || !decoded.isAdmin) {
+    if (!decoded || (!decoded.isAdmin || decoded.email !== env.ADMIN_EMAIL || decoded.role !== 'superadmin')) {
       throw new ApiError(HTTP_STATUS.FORBIDDEN, 'Forbidden: Admin privilege required.');
     }
 

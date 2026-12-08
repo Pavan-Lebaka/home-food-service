@@ -1,7 +1,16 @@
-import { supabase, fetchAllOrders as fetchSupabaseOrders, updateOrder as updateSupabaseOrder } from './supabase';
 
 const rawBackendUrl = import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000/api';
 const BACKEND_URL = rawBackendUrl.replace(/\/+$/, '');
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 75000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 /**
  * Token management
@@ -38,7 +47,7 @@ export function getStoredAdminUser() {
  */
 export async function loginAdminApi(email, password) {
   try {
-    const response = await fetch(`${BACKEND_URL}/auth/login`, {
+    const response = await fetchWithTimeout(`${BACKEND_URL}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })
@@ -54,33 +63,11 @@ export async function loginAdminApi(email, password) {
       return { success: false, error: data.message };
     }
   } catch (err) {
-    console.warn('[API] Backend unreachable, trying Supabase fallback...', err);
-  }
-
-  // Supabase fallback
-  if (supabase) {
-    try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password: password.trim()
-      });
-
-      if (error) return { success: false, error: error.message };
-
-      if (data?.user) {
-        const user = {
-          id: data.user.id,
-          email: data.user.email,
-          name: data.user.user_metadata?.full_name || 'Admin',
-          role: 'admin',
-          isAdmin: true
-        };
-        setAdminSession(data.session?.access_token || 'supabase_token', user);
-        return { success: true, user };
-      }
-    } catch (err) {
-      return { success: false, error: err.message };
-    }
+    console.warn('[API] Backend unreachable:', err);
+    return {
+      success: false,
+      error: 'Unable to reach kitchen backend server. If the server was sleeping, please wait 30 seconds and try again.'
+    };
   }
 
   return { success: false, error: 'Login failed. Please check your credentials.' };
@@ -89,97 +76,36 @@ export async function loginAdminApi(email, password) {
 /**
  * Orders Management
  */
-export async function fetchOrdersApi(statusFilter = 'All', searchQuery = '') {
-  const token = getAdminToken();
-
-  try {
-    const params = new URLSearchParams();
-    if (statusFilter && statusFilter !== 'All') params.append('status', statusFilter);
-    if (searchQuery) params.append('search', searchQuery);
-
-    const response = await fetch(`${BACKEND_URL}/orders?${params.toString()}`, {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    });
-
-    if (response.ok) {
-      const result = await response.json();
-      if (result.success && Array.isArray(result.data)) {
-        return result.data;
-      }
-    }
-  } catch (err) {
-    console.warn('[API] Backend orders unreachable, falling back to Supabase...', err);
+async function orderRequest(path, options) {
+  const response = await fetchWithTimeout(`${BACKEND_URL}/orders${path}`, {
+    ...options,
+    headers: { 'Authorization': `Bearer ${getAdminToken()}`, 'Content-Type': 'application/json' }
+  });
+  if (response.status === 401) {
+    clearAdminSession();
+    throw new Error('SESSION_EXPIRED');
   }
-
-  return fetchSupabaseOrders();
+  const body = await response.json();
+  if (!response.ok || !body.success) throw new Error(body.message || 'Order request failed.');
+  return body.data;
 }
 
-export async function updateOrderApi(orderId, updates) {
-  const token = getAdminToken();
-
-  try {
-    const response = await fetch(`${BACKEND_URL}/orders/${orderId}`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-      body: JSON.stringify(updates)
-    });
-
-    if (response.ok) {
-      const result = await response.json();
-      if (result.success && result.data) {
-        return result.data;
-      }
-    }
-  } catch (err) {
-    console.warn('[API] Backend updateOrder unreachable, falling back to Supabase...', err);
+export async function fetchOrdersApi() {
+  const orders = [];
+  const limit = 100;
+  for (let offset = 0; ; offset += limit) {
+    const page = await orderRequest(`?limit=${limit}&offset=${offset}`);
+    orders.push(...page);
+    if (page.length < limit) return orders;
   }
-
-  return updateSupabaseOrder(orderId, updates);
 }
 
-export async function deleteOrderApi(orderId) {
-  const token = getAdminToken();
-  try {
-    const response = await fetch(`${BACKEND_URL}/orders/${orderId}`, {
-      method: 'DELETE',
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    });
-
-    if (response.ok) {
-      const result = await response.json();
-      return result.success;
-    }
-  } catch (err) {
-    console.warn('[API] Backend deleteOrder error:', err);
-  }
-  return false;
+export function fetchStatsApi() {
+  return orderRequest('/stats');
 }
 
-export async function clearAllOrdersApi() {
-  const token = getAdminToken();
-  try {
-    const response = await fetch(`${BACKEND_URL}/orders/clear/all`, {
-      method: 'DELETE',
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    });
-
-    if (response.ok) {
-      const result = await response.json();
-      return result.success;
-    }
-  } catch (err) {
-    console.warn('[API] Backend clearAllOrders error:', err);
-  }
-  return false;
+export function updateOrderApi(orderId, updates) {
+  return orderRequest(`/${encodeURIComponent(orderId)}`, { method: 'PATCH', body: JSON.stringify(updates) });
 }
 
 /**
@@ -191,7 +117,8 @@ export async function uploadDishImageApi(dataUrl, dishName = 'dish') {
     const response = await fetch(`${BACKEND_URL}/upload`, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${getAdminToken()}`
       },
       body: JSON.stringify({
         image: dataUrl,
@@ -208,7 +135,7 @@ export async function uploadDishImageApi(dataUrl, dishName = 'dish') {
   } catch (err) {
     console.warn('[API] Image upload to server failed, using local format:', err);
   }
-  return dataUrl;
+  throw new Error('The dish photo could not be uploaded. Please retry.');
 }
 
 /**
@@ -231,7 +158,7 @@ export async function fetchProductsApi(filters = {}) {
   } catch (err) {
     console.error('[API] Failed to fetch products:', err);
   }
-  return [];
+  throw new Error('The product catalogue is unavailable. Please retry.');
 }
 
 export async function updateProductApi(id, updates) {
@@ -307,7 +234,7 @@ export async function deleteProductApi(id) {
 export async function seedProductsApi() {
   const token = getAdminToken();
   try {
-    const response = await fetch(`${BACKEND_URL}/products/seed/reset`, {
+    const response = await fetch(`${BACKEND_URL}/products/seed`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token}`

@@ -1,74 +1,23 @@
-import { supabase } from '../config/supabase.js';
-import { db } from '../db/database.js';
+import { database, readResult } from '../config/supabase.js';
+import { INITIAL_PRODUCTS } from '../constants/initialProducts.js';
 import { ApiError } from '../utils/ApiError.js';
-import { HTTP_STATUS } from '../constants/httpStatus.js';
 
 class ProductsService {
-  /**
-   * Fetch all products from Live Database & Supabase
-   */
   async getAllProducts({ category, inStock, search } = {}) {
-    // 1. Check Supabase table first
-    if (supabase) {
-      try {
-        let query = supabase.from('products').select('*').order('created_at', { ascending: true });
-        
-        if (category && category !== 'all') {
-          query = query.eq('category', category);
-        }
-        if (inStock !== undefined && inStock !== null && inStock !== '') {
-          query = query.eq('in_stock', inStock === 'true' || inStock === true);
-        }
-
-        const { data, error } = await query;
-        if (!error && data && data.length > 0) {
-          let list = data.map(this.mapDatabaseToProduct);
-          if (search && search.trim()) {
-            const q = search.toLowerCase().trim();
-            list = list.filter(p =>
-              (p.name && p.name.toLowerCase().includes(q)) ||
-              (p.teluguName && p.teluguName.toLowerCase().includes(q))
-            );
-          }
-          return list;
-        }
-      } catch (err) {
-        // Fallback to LiveDatabase
-      }
-    }
-
-    // 2. Fetch from Live Database
-    return db.getProducts({ category, inStock, search });
+    let query = database().from('products').select('*').order('created_at').order('id');
+    if (category && category !== 'all') query = query.eq('category', category);
+    if (inStock !== undefined) query = query.eq('in_stock', String(inStock) === 'true');
+    const products = (await readResult(query)).map(this.mapDatabaseToProduct);
+    const term = search?.trim().toLowerCase();
+    return term ? products.filter(p => [p.name, p.teluguName].some(name => name?.toLowerCase().includes(term))) : products;
   }
 
-  /**
-   * Get single product by ID
-   */
   async getProductById(id) {
-    if (supabase) {
-      try {
-        const { data, error } = await supabase
-          .from('products')
-          .select('*')
-          .eq('id', id)
-          .maybeSingle();
-
-        if (!error && data) {
-          return this.mapDatabaseToProduct(data);
-        }
-      } catch (err) {}
-    }
-
-    const found = db.getProductById(id);
-    if (!found) {
-      throw new ApiError(HTTP_STATUS.NOT_FOUND, `Product #${id} not found in database`);
-    }
-    return found;
+    const row = await readResult(database().from('products').select('*').eq('id', id).maybeSingle());
+    if (!row) throw new ApiError(404, 'Product not found.');
+    return this.mapDatabaseToProduct(row);
   }
 
-  /**
-   * Create a new product in DB & Supabase
-   */
   async createProduct(productData) {
     const newId = productData.id || 
       productData.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Date.now().toString(36);
@@ -99,70 +48,37 @@ class ProductsService {
       }
     };
 
-    // Save to LiveDatabase
-    db.saveProduct(productRecord);
-
-    // Sync to Supabase if table exists
-    if (supabase) {
-      try {
-        const dbPayload = this.mapProductToDatabase(productRecord);
-        await supabase.from('products').insert([dbPayload]);
-      } catch (err) {}
-    }
-
-    return productRecord;
+    const row = await readResult(database().from('products').insert(this.mapProductToDatabase(productRecord)).select().single());
+    return this.mapDatabaseToProduct(row);
   }
 
-  /**
-   * Update product details or stock status in DB & Supabase
-   */
   async updateProduct(id, updates) {
-    const existing = db.getProductById(id) || {};
-    const merged = { ...existing, ...updates, id };
-
-    // 1. Update in LiveDatabase
-    db.saveProduct(merged);
-
-    // 2. Sync update to Supabase
-    if (supabase) {
-      try {
-        const dbUpdates = {};
-        if (updates.name !== undefined) dbUpdates.name = updates.name;
-        if (updates.teluguName !== undefined) dbUpdates.telugu_name = updates.teluguName;
-        if (updates.pricePerKg !== undefined) dbUpdates.price_per_kg = Number(updates.pricePerKg);
-        if (updates.inStock !== undefined) dbUpdates.in_stock = Boolean(updates.inStock);
-        if (updates.badge !== undefined) dbUpdates.badge = updates.badge;
-        if (updates.description !== undefined) dbUpdates.description = updates.description;
-        if (updates.tagline !== undefined) dbUpdates.tagline = updates.tagline;
-        if (updates.image !== undefined) dbUpdates.image = updates.image;
-
-        await supabase.from('products').update(dbUpdates).eq('id', id);
-      } catch (err) {}
+    const fields = { name: 'name', teluguName: 'telugu_name', pricePerKg: 'price_per_kg', inStock: 'in_stock',
+      badge: 'badge', description: 'description', tagline: 'tagline', image: 'image', ingredients: 'ingredients',
+      taste: 'taste', category: 'category', categoryLabel: 'category_label', variantPrices: 'variant_prices' };
+    const patch = {};
+    for (const [key, column] of Object.entries(fields)) {
+      if (updates[key] !== undefined) patch[column] = updates[key];
     }
-
-    return merged;
+    if (patch.price_per_kg !== undefined) {
+      if (!(Number(patch.price_per_kg) > 0)) throw new ApiError(400, 'Enter a positive price.');
+      const prices = patch.variant_prices || (await this.getProductById(id)).variantPrices;
+      patch.variant_prices = { ...prices, '1kg': Number(patch.price_per_kg) };
+    }
+    const row = await readResult(database().from('products').update(patch).eq('id', id).select().maybeSingle());
+    if (!row) throw new ApiError(404, 'Product not found.');
+    return this.mapDatabaseToProduct(row);
   }
 
-  /**
-   * Delete product
-   */
   async deleteProduct(id) {
-    if (supabase) {
-      try {
-        await supabase.from('products').delete().eq('id', id);
-      } catch (err) {}
-    }
-
-    const removed = db.deleteProduct(id);
-    return { success: true, removed };
+    await readResult(database().from('products').delete().eq('id', id));
+    return { success: true };
   }
 
-  /**
-   * Seed / Reset all 17 default products
-   */
   async seedProducts() {
-    db.seedInitialData();
-    return { success: true, count: db.getProducts().length, message: 'Products seeded successfully in Live Database' };
+    const rows = INITIAL_PRODUCTS.map(this.mapProductToDatabase);
+    await readResult(database().from('products').upsert(rows, { onConflict: 'id', ignoreDuplicates: true }));
+    return { success: true, count: rows.length };
   }
 
   mapDatabaseToProduct(row) {

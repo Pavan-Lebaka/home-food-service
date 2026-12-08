@@ -137,29 +137,18 @@ export default function Hero({ onWhatsAppClick, onSelectCategory }) {
           <div className="hero-cta-button-row">
             <button
               type="button"
-              onClick={handlePrimaryCta}
-              className={`hero-cta-btn-primary ${activeSlideData.isPromo ? 'promo-pulse-btn' : ''}`}
+              onClick={handleSecondaryCta}
+              className="hero-cta-btn-primary"
             >
-              {activeSlideData.isPromo ? (
-                <>
-                  <Gift size={18} />
-                  <span>{t('heroPromoCta')}</span>
-                </>
-              ) : (
-                <>
-                  <MessageCircle size={18} />
-                  <span>{t('orderOnWhatsApp')}</span>
-                </>
-              )}
+              <span>{t('shopMenu')}</span><ArrowRight size={16} />
             </button>
 
             <button
               type="button"
-              onClick={handleSecondaryCta}
+              onClick={handlePrimaryCta}
               className="hero-cta-btn-secondary"
             >
-              <span>{t('exploreCollections')}</span>
-              <ArrowRight size={16} />
+              <MessageCircle size={16} /><span>{t('askKitchen')}</span>
             </button>
           </div>
 

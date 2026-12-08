@@ -163,9 +163,9 @@ export default function ProductManagement() {
     }
     setSavingId(id);
     try {
-      await updateProductApi(id, { pricePerKg: numPrice });
+      const updated = await updateProductApi(id, { pricePerKg: numPrice });
       setProducts(prev =>
-        prev.map(p => p.id === id ? { ...p, pricePerKg: numPrice } : p)
+        prev.map(p => p.id === id ? updated : p)
       );
       showToast(`Updated price to ₹${numPrice}/kg`);
     } catch (err) {
@@ -192,7 +192,7 @@ export default function ProductManagement() {
 
   // Seed / Reset catalog
   const handleSeedCatalog = async () => {
-    if (!window.confirm('Reset catalog to the 17 authentic Bramarambika products?')) return;
+    if (!window.confirm('Add missing default products to the catalogue? Your existing products will be preserved.')) return;
     setLoading(true);
     try {
       await seedProductsApi();

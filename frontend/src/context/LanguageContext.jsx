@@ -3,6 +3,21 @@ import React, { createContext, useContext, useState, useCallback } from 'react';
 // ─── Translation dictionary ───────────────────────────────────────────────────
 export const TRANSLATIONS = {
   en: {
+    stateLabel: "State / Union territory",
+    streetLabel: "Street address",
+    cityLabel: "City / town",
+    pinError: "Enter a six-digit PIN code",
+    deliveryStep: "2. Delivery address",
+    contactStep: "1. Contact details",
+    cartChanged: "A price or product changed. Return to the menu and add the affected pack again.",
+    shopMenu: "Shop the menu",
+    askKitchen: "Ask the kitchen",
+    confirmBeforePay: "We’ll confirm availability and the total on WhatsApp before asking you to pay.",
+    saveRequest: "Save order request",
+    savingRequest: "Saving your request…",
+    paymentStep: "3. Kitchen confirmation",
+    saveRetry: "Your cart is saved. Please retry the request.",
+    requiredDetails: "Complete the required contact and delivery details.",
     // Navbar
     home: 'Home',
     collections: 'Collections',
@@ -253,6 +268,21 @@ export const TRANSLATIONS = {
   },
 
   te: {
+    stateLabel: "రాష్ట్రం / కేంద్రపాలిత ప్రాంతం",
+    streetLabel: "వీధి చిరునామా",
+    cityLabel: "పట్టణం / నగరం",
+    pinError: "ఆరు అంకెల పిన్‌కోడ్ నమోదు చేయండి",
+    deliveryStep: "2. డెలివరీ చిరునామా",
+    contactStep: "1. సంప్రదింపు వివరాలు",
+    cartChanged: "ధర లేదా ఉత్పత్తి మారింది. మెనూలో ప్యాక్‌ను మళ్లీ ఎంచుకోండి.",
+    shopMenu: "మెనూ చూడండి",
+    askKitchen: "వంటింటిని అడగండి",
+    confirmBeforePay: "చెల్లింపుకు ముందు లభ్యతను, మొత్తం ధరను వాట్సాప్‌లో నిర్ధారిస్తాము.",
+    saveRequest: "ఆర్డర్ అభ్యర్థనను సేవ్ చేయండి",
+    savingRequest: "అభ్యర్థన సేవ్ అవుతోంది…",
+    paymentStep: "3. వంటింటి నిర్ధారణ",
+    saveRetry: "మీ కార్ట్ భద్రంగా ఉంది. మళ్లీ ప్రయత్నించండి.",
+    requiredDetails: "సంప్రదింపు, డెలివరీ వివరాలు నింపండి.",
     // Navbar
     home: 'హోమ్',
     collections: 'కలెక్షన్లు',
@@ -502,6 +532,21 @@ export const TRANSLATIONS = {
   },
 
   hi: {
+    stateLabel: "राज्य / केंद्र शासित प्रदेश",
+    streetLabel: "मकान और सड़क का पता",
+    cityLabel: "शहर / कस्बा",
+    pinError: "छह अंकों का पिन कोड दर्ज करें",
+    deliveryStep: "2. डिलीवरी का पता",
+    contactStep: "1. संपर्क विवरण",
+    cartChanged: "कीमत या उपलब्धता बदल गई है। मेन्यू पर वापस जाकर पैक दोबारा चुनें।",
+    shopMenu: "मेन्यू देखें",
+    askKitchen: "रसोई से पूछें",
+    confirmBeforePay: "भुगतान से पहले हम WhatsApp पर उपलब्धता और कुल राशि की पुष्टि करेंगे।",
+    saveRequest: "ऑर्डर अनुरोध सहेजें",
+    savingRequest: "अनुरोध सहेजा जा रहा है…",
+    paymentStep: "3. रसोई से पुष्टि",
+    saveRetry: "आपका कार्ट सुरक्षित है। फिर प्रयास करें।",
+    requiredDetails: "संपर्क और डिलीवरी का विवरण भरें।",
     // Navbar
     home: 'होम',
     collections: 'संग्रह',

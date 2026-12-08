@@ -55,7 +55,7 @@ npm run dev
 npm run dev:store    # Runs Storefront on http://localhost:5173
 npm run dev:admin    # Runs Admin Portal on http://localhost:5174
 npm run dev:backend  # Runs API Server on http://localhost:5000
-npm run seed         # Seeds admin credentials & 17 products into DB
+npm run seed         # Adds missing default products to Supabase after applying backend/schema.sql
 ```
 
 ---

@@ -3,7 +3,7 @@ import { MessageCircle, Phone } from 'lucide-react';
 import { BRAND_INFO } from '../data/products';
 import { useLanguage } from '../context/LanguageContext';
 
-export default function FinalCTA({ onWhatsAppClick, cartCount }) {
+export default function FinalCTA({ onWhatsAppClick, onReviewCart, cartCount }) {
   const { t } = useLanguage();
 
   return (
@@ -14,7 +14,7 @@ export default function FinalCTA({ onWhatsAppClick, cartCount }) {
         <p className="final-contact-copy">Review prices and pack sizes in the catalogue, then send your order request through WhatsApp. The kitchen will confirm the next steps with you.</p>
 
         <div className="final-contact-actions">
-          <button type="button" onClick={onWhatsAppClick} className="final-contact-primary" id="final-cta-whatsapp-btn">
+          <button type="button" onClick={cartCount ? onReviewCart : onWhatsAppClick} className="final-contact-primary" id="final-cta-whatsapp-btn">
             <MessageCircle size={18} />
             <span>{cartCount > 0 ? `${t('reviewOrderSendWhatsApp')} (${cartCount})` : t('orderOnWhatsApp')}</span>
           </button>

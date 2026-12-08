@@ -1,15 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
-import vegPicklesImg from '../assets/veg_pickles_jaadi.jpg';
-import chekkaluImg from '../assets/chekkalu_karapusa.jpg';
-import arisaluImg from '../assets/arisalu_traditional.jpg';
-import kitchenImg from '../assets/kitchen_story.jpg';
+import vegPicklesImg from '../assets/veg_pickles_jaadi.webp';
+import chekkaluImg from '../assets/chekkalu_karapusa.webp';
+import arisaluImg from '../assets/arisalu_traditional.webp';
+import kitchenImg from '../assets/kitchen_story.webp';
 
 const SHOWCASE_SLIDES = [
   {
     id: 0,
     title: 'Heritage Diviseema Kitchen',
     subtitle: 'Woodfire cooking, clay pot fermentation & heirloom brass vessels',
-    videoUrl: '/videos/hero-kitchen.mp4',
+    videoUrl: null,
     posterUrl: kitchenImg,
     badge: 'Heritage Recipe • Est. 1994',
     highlights: ['Clay Pot Fermented', 'Diviseema Tradition', 'Pure Woodfire Flavor']
@@ -18,7 +18,7 @@ const SHOWCASE_SLIDES = [
     id: 1,
     title: 'Andhra Avakaya & Gongura Jaadi',
     subtitle: 'Sun-dried Guntur chillies steeped in cold-pressed mustard & gingelly oil',
-    videoUrl: '/videos/hero-pickles.mp4',
+    videoUrl: null,
     posterUrl: vegPicklesImg,
     badge: 'Ceramic Jaadi Matured',
     highlights: ['Cold-Pressed Mustard Oil', 'Guntur Teja Chillies', 'No Artificial Colors']
@@ -27,7 +27,7 @@ const SHOWCASE_SLIDES = [
     id: 2,
     title: 'Crispy Pappu Chekkalu & Murukku',
     subtitle: 'Golden, crispy, freshly pressed savouries fried in clean wood-pressed groundnut oil',
-    videoUrl: '/videos/hero-snacks.mp4',
+    videoUrl: null,
     posterUrl: chekkaluImg,
     badge: 'Freshly Hand-Pressed Daily',
     highlights: ['Wood-Pressed Groundnut Oil', 'Bengal Gram Crunch', '0 Trans Fats']
@@ -36,7 +36,7 @@ const SHOWCASE_SLIDES = [
     id: 3,
     title: 'Pure Buffalo Desi Ghee Ariselu',
     subtitle: 'Melt-in-mouth Bellam Ariselu & Sunnundalu prepared with organic jaggery & pure desi ghee',
-    videoUrl: '/videos/hero-sweets.mp4',
+    videoUrl: null,
     posterUrl: arisaluImg,
     badge: '100% Pure Desi Buffalo Ghee',
     highlights: ['Pure Organic Bellam', 'Rich Desi Ghee Aroma', 'White Sesame Topping']
@@ -100,7 +100,7 @@ export default function HeroMediaShowcase({ currentSlide = 0, className = '' }) 
               {/* High-Resolution Traditional Culinary Poster with Smooth Cinematic Motion */}
               <div
                 className={`showcase-poster-layer ${!hasVideo ? 'show-poster' : ''}`}
-                style={{ backgroundImage: `url(${slide.posterUrl})` }}
+                style={isActive ? { backgroundImage: `url(${slide.posterUrl})` } : undefined}
               >
                 {/* Floating cinematic light & vignette effect */}
                 <div className="showcase-vignette-overlay" />

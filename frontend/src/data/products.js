@@ -605,7 +605,7 @@ export const BRAND_INFO = {
   announcement: `Traditional Telugu pickles, sweets & snacks from Bramarambika Home Foods • WhatsApp: ${import.meta.env.VITE_WHATSAPP_NUMBER || '7793910819'}`,
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '7793910819',
   whatsappDisplay: import.meta.env.VITE_WHATSAPP_NUMBER || '7793910819',
-  upiId: import.meta.env.VITE_UPI_ID || '7793910819@ybl',
+  upiId: import.meta.env.VITE_UPI_ID || 'pavan.naga7@ybl',
   phoneNumber: '9705449968',
   phoneDisplay: '9705449968',
   location: 'Andhra Pradesh, India',

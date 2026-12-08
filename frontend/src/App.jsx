@@ -1,3 +1,4 @@
+import { getDirectWhatsAppChatUrl } from './lib/whatsapp';
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -169,7 +170,7 @@ export default function App() {
         <Navbar
           cartCount={totalCartCount}
           onOpenCart={() => setIsCartOpen(true)}
-          onWhatsAppClick={() => setIsCartOpen(true)}
+          onWhatsAppClick={() => window.open(getDirectWhatsAppChatUrl(), '_blank', 'noopener,noreferrer')}
           onOpenSearch={() => setIsSearchOpen(true)}
           onSelectCategory={setActiveCategory}
         />
@@ -177,7 +178,7 @@ export default function App() {
         <main>
           {/* 2. Hero Section with Carousel & Banner Slide */}
           <Hero
-            onWhatsAppClick={() => setIsCartOpen(true)}
+            onWhatsAppClick={() => window.open(getDirectWhatsAppChatUrl(), '_blank', 'noopener,noreferrer')}
             onSelectCategory={setActiveCategory}
           />
 
@@ -202,7 +203,8 @@ export default function App() {
 
           {/* 8. Final WhatsApp Action */}
           <FinalCTA
-            onWhatsAppClick={() => setIsCartOpen(true)}
+            onWhatsAppClick={() => window.open(getDirectWhatsAppChatUrl(), '_blank', 'noopener,noreferrer')}
+            onReviewCart={() => setIsCartOpen(true)}
             cartCount={totalCartCount}
           />
         </main>

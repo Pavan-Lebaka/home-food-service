@@ -27,7 +27,7 @@ export const env = {
 
   // Supabase PostgreSQL (Strictly from .env)
   SUPABASE_URL: process.env.SUPABASE_URL || '',
-  SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY || '',
+  SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
 
   // Shiprocket Courier (Strictly from .env)
   SHIPROCKET_EMAIL: process.env.SHIPROCKET_EMAIL || '',
@@ -43,13 +43,17 @@ export const env = {
   CLOUDINARY_URL: process.env.CLOUDINARY_URL || ''
 };
 
-// Strict Environment Validation
+if (!env.isDev && (!env.ADMIN_EMAIL || !env.ADMIN_PASSWORD || env.HEX_SECRET_KEY.length < 32)) {
+  throw new Error('Configure owner credentials and a signing secret of at least 32 characters.');
+}
+
+// Environment diagnostics
 if (!env.HEX_SECRET_KEY) {
   console.error('[SECURITY ALERT] HEX_SECRET_KEY / JWT_SECRET is not configured in .env');
 }
 if (!env.ADMIN_EMAIL || !env.ADMIN_PASSWORD) {
   console.warn('[SECURITY WARNING] ADMIN_EMAIL or ADMIN_PASSWORD is not set in .env');
 }
-if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) {
-  console.warn('[CONFIG NOTICE] SUPABASE_URL or SUPABASE_ANON_KEY not set in .env');
+if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
+  console.warn('[CONFIG NOTICE] SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY not set in .env');
 }

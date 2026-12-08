@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { supabase } from '../lib/supabase';
-import { fetchOrdersApi, updateOrderApi, deleteOrderApi, clearAllOrdersApi } from '../lib/api';
+import { fetchOrdersApi, updateOrderApi, fetchStatsApi } from '../lib/api';
 import { BRAND_INFO } from '../constants/brand';
 import ProductManagement from './ProductManagement';
 import {
@@ -24,6 +23,7 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
   };
 
   const [activeTab, setActiveTab] = useState(getInitialTab);
+  const [stats, setStats] = useState(null);
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
@@ -86,53 +86,41 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
   }, [searchQuery]);
 
   // Load orders from API
-  const loadOrders = useCallback(async () => {
-    setLoading(true);
-    setErrorMsg('');
+  const loadOrders = useCallback(async ({ silent = false } = {}) => {
+    if (!silent) {
+      setLoading(true);
+      setErrorMsg('');
+    }
     try {
-      const data = await fetchOrdersApi(statusFilter, searchQuery);
+      const [data, totals] = await Promise.all([fetchOrdersApi(), fetchStatsApi()]);
+      setStats(totals);
+      setErrorMsg('');
       setOrders(data || []);
     } catch (err) {
+      if (err.message === 'SESSION_EXPIRED') {
+        onLogout?.();
+        return;
+      }
       console.error('Error fetching orders:', err);
-      setErrorMsg('Failed to fetch orders. Please check network connection.');
+      {
+        setErrorMsg('Failed to fetch orders from backend. If the server was sleeping, please click Refresh in a moment.');
+      }
     } finally {
-      setLoading(false);
+      if (!silent) {
+        setLoading(false);
+      }
     }
-  }, [statusFilter, searchQuery]);
+  }, [onLogout]);
 
   useEffect(() => {
     loadOrders();
 
-    // Listen to real-time incoming orders via Supabase Realtime channel
-    try {
-      const channel = supabase
-        .channel('admin-orders-realtime')
-        .on(
-          'postgres_changes',
-          { event: '*', schema: 'public', table: 'orders' },
-          (payload) => {
-            if (payload.eventType === 'INSERT') {
-              setOrders(prev => [payload.new, ...prev]);
-              try {
-                if (navigator.vibrate) navigator.vibrate(200);
-              } catch (e) {}
-            } else if (payload.eventType === 'UPDATE') {
-              setOrders(prev =>
-                prev.map(ord => ord.id === payload.new.id ? payload.new : ord)
-              );
-            } else if (payload.eventType === 'DELETE') {
-              setOrders(prev => prev.filter(ord => ord.id === payload.old.id));
-            }
-          }
-        )
-        .subscribe();
+    // Poll backend every 30s so new orders appear automatically without relying on Supabase Realtime
+    const interval = setInterval(() => {
+      loadOrders({ silent: true });
+    }, 30000);
 
-      return () => {
-        supabase.removeChannel(channel);
-      };
-    } catch (e) {
-      console.warn('Realtime subscription skipped:', e);
-    }
+    return () => clearInterval(interval);
   }, [loadOrders]);
 
   // Manual status update handler
@@ -140,7 +128,8 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
     setUpdatingOrderId(orderId);
     try {
       const updated = await updateOrderApi(orderId, { status: newStatus });
-      setOrders(prev => prev.map(o => o.id === orderId ? { ...o, ...updated, status: newStatus } : o));
+      setOrders(prev => prev.map(o => o.id === orderId ? updated : o));
+      await loadOrders({ silent: true });
     } catch (err) {
       alert('Failed to update status: ' + err.message);
     } finally {
@@ -154,7 +143,8 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
     setUpdatingOrderId(orderId);
     try {
       const updated = await updateOrderApi(orderId, { payment_status: nextStatus });
-      setOrders(prev => prev.map(o => o.id === orderId ? { ...o, ...updated, payment_status: nextStatus } : o));
+      setOrders(prev => prev.map(o => o.id === orderId ? updated : o));
+      await loadOrders({ silent: true });
     } catch (err) {
       alert('Failed to update payment status: ' + err.message);
     } finally {
@@ -162,31 +152,15 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
     }
   };
 
-  // Delete individual order
-  const handleDeleteOrder = async (orderId) => {
-    if (!window.confirm(`Are you sure you want to delete order #${orderId.slice(0, 8)}?`)) return;
+  const handleArchiveOrder = async (orderId, archived) => {
     setUpdatingOrderId(orderId);
     try {
-      await deleteOrderApi(orderId);
-      setOrders(prev => prev.filter(o => o.id !== orderId));
+      const updated = await updateOrderApi(orderId, { archived });
+      setOrders(prev => prev.map(order => order.id === orderId ? updated : order));
     } catch (err) {
-      alert('Failed to delete order: ' + err.message);
+      alert('Could not change archive status: ' + err.message);
     } finally {
       setUpdatingOrderId(null);
-    }
-  };
-
-  // Clear all test orders
-  const handleClearAllOrders = async () => {
-    if (!window.confirm('Are you sure you want to clear all orders? This will permanently delete test orders.')) return;
-    setLoading(true);
-    try {
-      await clearAllOrdersApi();
-      setOrders([]);
-    } catch (err) {
-      alert('Failed to clear orders: ' + err.message);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -207,15 +181,15 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
     if (order.status === 'Delivered') {
       text += `Your parcel of authentic Andhra delicacies has been DELIVERED! 🪔✨\n\nWe hope you and your family enjoy the traditional homemade taste. Please share your review or feedback with us!\n\nDhanyavadalu! 🙏`;
     } else if (order.status === 'Preparing') {
-      text += `Your order (#${order.order_number || order.id.slice(0, 8)}) is now being freshly PREPARED in our kitchen with cold-pressed oils. We will notify you once dispatched!\n\nDhanyavadalu! 🙏`;
+      text += `Your order (#${order.order_number || order.id}) is now being freshly PREPARED in our kitchen with cold-pressed oils. We will notify you once dispatched!\n\nDhanyavadalu! 🙏`;
     } else if (order.payment_status === 'Paid') {
       text += `We have verified your payment of ₹${order.grand_total}. Our kitchen has scheduled your fresh batch preparation!\n\nThank you! 🙏`;
     } else {
-      text += `Namaste! We received your order (#${order.order_number || order.id.slice(0, 8)}) for:\n`;
+      text += `Namaste! We received your order (#${order.order_number || order.id}) for:\n`;
       (order.items || []).forEach(i => {
         text += `• ${i.name} (${i.variant || '1kg'}) x${i.quantity}\n`;
       });
-      text += `\nItems Total: ₹${order.subtotal || order.grand_total}\nDelivery: ${Number(order.delivery_fee) === 0 ? 'FREE' : `₹${order.delivery_fee || 99}`}\nTotal Amount: ₹${order.grand_total}\nUPI ID: ${BRAND_INFO.upiId || '7793910819@ybl'}\n\nPlease share your payment receipt here so we can start kitchen preparation right away! 🙏`;
+      text += `\nItems Total: ₹${order.subtotal || order.grand_total}\nDelivery: ${Number(order.delivery_fee) === 0 ? 'FREE' : `₹${order.delivery_fee || 99}`}\nTotal Amount: ₹${order.grand_total}\nUPI ID: ${BRAND_INFO.upiId || 'pavan.naga7@ybl'}\n\nPlease share your payment receipt here so we can start kitchen preparation right away! 🙏`;
     }
 
     window.open(`https://wa.me/${intlPhone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
@@ -224,11 +198,12 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
   // Filtered orders with backward-compatible status normalization
   const filteredOrders = useMemo(() => {
     return orders.filter(order => {
+      if (Boolean(order.archived) !== (statusFilter === 'Archived')) return false;
       if (statusFilter !== 'All') {
         const s = (order.status || '').toLowerCase();
         if (statusFilter === 'Order Placed' && !(s === 'order placed' || s === 'new')) return false;
         if (statusFilter === 'Preparing' && !(s.includes('preparing') || s.includes('kitchen') || s === 'packed' || s.includes('pickup'))) return false;
-        if (statusFilter === 'Delivered' && !(s === 'delivered' || s === 'shipped')) return false;
+        if (statusFilter === 'Delivered' && s !== 'delivered') return false;
         if (statusFilter === 'Cancelled' && s !== 'cancelled') return false;
       }
 
@@ -239,28 +214,10 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
         (order.customer_name && order.customer_name.toLowerCase().includes(q)) ||
         (order.phone && order.phone.includes(q)) ||
         (order.pincode && order.pincode.includes(q)) ||
-        (order.order_number && String(order.order_number).includes(q))
+        String(order.order_number || order.id).toLowerCase().includes(q)
       );
     });
   }, [orders, statusFilter, searchQuery]);
-
-  // Metrics: Orders Placed & Amount We Got
-  const stats = useMemo(() => {
-    const totalOrders = orders.length;
-    const totalAmountGot = orders
-      .filter(o => o.status !== 'Cancelled')
-      .reduce((sum, o) => sum + (Number(o.grand_total) || 0), 0);
-    const deliveredCount = orders.filter(o => {
-      const s = (o.status || '').toLowerCase();
-      return s === 'delivered' || s === 'shipped';
-    }).length;
-    const activeCount = orders.filter(o => {
-      const s = (o.status || '').toLowerCase();
-      return s !== 'delivered' && s !== 'shipped' && s !== 'cancelled';
-    }).length;
-
-    return { totalOrders, totalAmountGot, deliveredCount, activeCount };
-  }, [orders]);
 
   return (
     <div className="admin-portal-container">
@@ -336,8 +293,8 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
                   <ShoppingBag size={22} />
                 </div>
                 <div>
-                  <div className="metric-label">Orders Placed</div>
-                  <div className="metric-val">{stats.totalOrders}</div>
+                  <div className="metric-label">Orders placed · All time</div>
+                  <div className="metric-val">{stats?.totalOrders ?? '—'}</div>
                 </div>
               </div>
 
@@ -346,8 +303,8 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
                   <CheckCircle2 size={22} />
                 </div>
                 <div>
-                  <div className="metric-label">Amount We Got (Total)</div>
-                  <div className="metric-val">₹{stats.totalAmountGot.toLocaleString('en-IN')}</div>
+                  <div className="metric-label">Verified payments · All time</div>
+                  <div className="metric-val">₹{stats?.verifiedPayments.toLocaleString('en-IN') ?? '—'}</div>
                 </div>
               </div>
 
@@ -356,8 +313,8 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
                   <Truck size={22} />
                 </div>
                 <div>
-                  <div className="metric-label">Delivered Orders</div>
-                  <div className="metric-val">{stats.deliveredCount}</div>
+                  <div className="metric-label">Order value · All time</div>
+                  <div className="metric-val">₹{stats?.orderValue.toLocaleString('en-IN') ?? '—'}</div>
                 </div>
               </div>
 
@@ -366,8 +323,8 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
                   <Clock size={22} />
                 </div>
                 <div>
-                  <div className="metric-label">In Progress / New</div>
-                  <div className="metric-val">{stats.activeCount}</div>
+                  <div className="metric-label">Awaiting payment · All time</div>
+                  <div className="metric-val">₹{stats?.awaitingPayment.toLocaleString('en-IN') ?? '—'}</div>
                 </div>
               </div>
             </div>
@@ -385,7 +342,7 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
               </div>
 
               <div className="admin-filter-pills">
-                {['All', 'Order Placed', 'Preparing', 'Delivered', 'Cancelled'].map(status => (
+                {['All', 'Order Placed', 'Preparing', 'Delivered', 'Cancelled', 'Archived'].map(status => (
                   <button
                     key={status}
                     type="button"
@@ -406,17 +363,7 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
                   <span>Refresh</span>
                 </button>
 
-                {orders.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={handleClearAllOrders}
-                    className="clear-orders-btn"
-                    title="Clear all orders (removes test orders)"
-                  >
-                    <Trash2 size={13} />
-                    <span>Clear Orders</span>
-                  </button>
-                )}
+
               </div>
             </div>
 
@@ -457,7 +404,7 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
                       onPaymentToggle={handlePaymentStatusToggle}
                       onCopyAddress={handleCopyAddress}
                       onWhatsAppNotify={handleSendWhatsAppNotification}
-                      onDeleteOrder={handleDeleteOrder}
+                      onArchiveOrder={handleArchiveOrder}
                       onPreviewScreenshot={setPreviewScreenshotUrl}
                     />
                   ))}
@@ -525,7 +472,7 @@ function OrderCard({
   onPaymentToggle,
   onCopyAddress,
   onWhatsAppNotify,
-  onDeleteOrder,
+  onArchiveOrder,
   onPreviewScreenshot
 }) {
   const [showDetails, setShowDetails] = useState(false);
@@ -565,7 +512,7 @@ function OrderCard({
       {/* 1. Header: Order ID, Date, Status & Payment Pill */}
       <div className="order-card-header">
         <div className="order-header-left">
-          <span className="order-id-badge">Order #{order.order_number || order.id.slice(0, 8)}</span>
+          <span className="order-id-badge">Order #{order.order_number || order.id}</span>
           <span className="order-date-text">
             <Calendar size={13} />
             <span>{formattedDate}</span>
@@ -722,7 +669,7 @@ function OrderCard({
               <span>{Number(order.delivery_fee) === 0 ? 'FREE' : `₹${order.delivery_fee || 99}`}</span>
             </div>
             <div className="fin-row grand">
-              <span>Amount We Got (Total):</span>
+              <span>Order total:</span>
               <span className="grand-val">₹{Number(order.grand_total || 0).toLocaleString('en-IN')}</span>
             </div>
           </div>
@@ -786,17 +733,17 @@ function OrderCard({
             <span>WhatsApp Update</span>
           </button>
 
-          {onDeleteOrder && (
+          {onArchiveOrder && (
             <button
               type="button"
-              onClick={() => onDeleteOrder(order.id)}
+              onClick={() => onArchiveOrder(order.id, !order.archived)}
               className="order-delete-btn"
-              title="Delete this order"
+              title={order.archived ? "Restore order" : "Archive order"}
               disabled={updating}
               style={{ background: '#FEE2E2', color: '#DC2626', border: '1px solid #FCA5A5', padding: '6px 10px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
             >
               <Trash2 size={13} />
-              <span>Delete</span>
+              <span>{order.archived ? "Restore" : "Archive"}</span>
             </button>
           )}
         </div>

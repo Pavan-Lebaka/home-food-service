@@ -1,15 +1,15 @@
+import { useLanguage } from '../context/LanguageContext.jsx';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   ArrowLeft, MapPin, Phone, User,
-  Truck, CheckCircle2, AlertCircle, Loader2, Copy, Check,
-  Sparkles, CreditCard, ShoppingBag, Clock, FileText, ChevronRight, ChevronDown,
-  Smartphone, UploadCloud, Camera, MessageCircle, PackageCheck, ShieldCheck, ShoppingCart
+  Truck, CheckCircle2, AlertCircle, Loader2, Check,
+  ShoppingBag, Clock, FileText, ChevronRight, ChevronDown,
+  MessageCircle, PackageCheck, ShieldCheck, ShoppingCart
 } from 'lucide-react';
 import { BRAND_INFO } from '../data/products.js';
-import { createOrderApi, uploadImageApi } from '../lib/api.js';
+import { createOrderApi } from '../lib/api.js';
 import {
   FREE_DELIVERY_THRESHOLD,
-  FLAT_DELIVERY_FEE,
   calculateDeliveryFee
 } from '../lib/shipping.js';
 import { getWhatsAppOrderUrl } from '../lib/whatsapp.js';
@@ -28,7 +28,7 @@ export default function CheckoutPage({
     email: '',
     address: '',
     city: '',
-    state: 'Andhra Pradesh',
+    state: '',
     pincode: '',
     notes: ''
   });
@@ -40,25 +40,8 @@ export default function CheckoutPage({
     } catch (e) { }
   }, []);
 
-  // Payment method: strictly WhatsApp
-  const [paymentMethod, setPaymentMethod] = useState('whatsapp');
-  const [isCopiedUpi, setIsCopiedUpi] = useState(false);
-  const [paymentScreenshot, setPaymentScreenshot] = useState(null);
+  const { t } = useLanguage();
   const [formWarning, setFormWarning] = useState('');
-
-  const handleScreenshotUpload = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      alert('Please select an image file (PNG/JPG)');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      setPaymentScreenshot(reader.result);
-    };
-    reader.readAsDataURL(file);
-  };
 
   // Form errors & submission
   const [errors, setErrors] = useState({});
@@ -86,7 +69,7 @@ export default function CheckoutPage({
       email: '',
       address: '',
       city: '',
-      state: 'Andhra Pradesh',
+      state: '',
       pincode: '',
       notes: ''
     });
@@ -97,60 +80,22 @@ export default function CheckoutPage({
   };
 
   const handleInputChange = (field, val) => {
-    setFormData(prev => {
-      const updated = { ...prev, [field]: val };
-      if (field === 'pincode' && val.length === 6) {
-        const p = val;
-        if (p.startsWith('500') || p.startsWith('501') || p.startsWith('502')) {
-          if (!prev.city) updated.city = 'Hyderabad';
-          updated.state = 'Telangana';
-        } else if (p.startsWith('520') || p.startsWith('521')) {
-          if (!prev.city) updated.city = 'Vijayawada';
-          updated.state = 'Andhra Pradesh';
-        } else if (p.startsWith('530') || p.startsWith('531')) {
-          if (!prev.city) updated.city = 'Visakhapatnam';
-          updated.state = 'Andhra Pradesh';
-        } else if (p.startsWith('522')) {
-          if (!prev.city) updated.city = 'Guntur';
-          updated.state = 'Andhra Pradesh';
-        } else if (p.startsWith('518')) {
-          if (!prev.city) updated.city = 'Kurnool';
-          updated.state = 'Andhra Pradesh';
-        } else if (p.startsWith('517')) {
-          if (!prev.city) updated.city = 'Tirupati';
-          updated.state = 'Andhra Pradesh';
-        } else if (p.startsWith('560')) {
-          if (!prev.city) updated.city = 'Bengaluru';
-          updated.state = 'Karnataka';
-        } else if (p.startsWith('600')) {
-          if (!prev.city) updated.city = 'Chennai';
-          updated.state = 'Tamil Nadu';
-        }
-      }
-      return updated;
-    });
+    setFormData(prev => ({ ...prev, [field]: val }));
     if (formWarning) setFormWarning('');
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: '' }));
     }
   };
 
-  const handleCopyUpi = () => {
-    navigator.clipboard.writeText(BRAND_INFO.upiId || '7793910819@ybl');
-    setIsCopiedUpi(true);
-    setTimeout(() => setIsCopiedUpi(false), 2000);
-  };
-
   // Validate form with auto-scroll to first invalid input
   const validateForm = () => {
     const newErrors = {};
-    if (!formData.name.trim()) newErrors.name = 'Please enter your full name';
-    const cleanPhone = formData.phone.replace(/\D/g, '');
-    if (!cleanPhone || cleanPhone.length < 10) newErrors.phone = 'Please enter a valid 10-digit mobile number';
-    if (!formData.address.trim()) newErrors.address = 'Please enter your delivery street address';
-    if (!formData.city.trim()) newErrors.city = 'Please enter your city or town';
+    if (!formData.name.trim()) newErrors.name = t('fieldRequiredError');
+    if (!/^\d{10}$/.test(formData.phone.trim())) newErrors.phone = t('phoneNumberLabel');
+    if (!formData.address.trim()) newErrors.address = t('streetLabel');
+    if (!formData.city.trim()) newErrors.city = t('cityLabel');
     const cleanPin = formData.pincode.replace(/\D/g, '');
-    if (!cleanPin || cleanPin.length !== 6) newErrors.pincode = 'Please enter a valid 6-digit Indian PIN code';
+    if (!cleanPin || cleanPin.length !== 6) newErrors.pincode = t('pinError');
 
     setErrors(newErrors);
     const errorKeys = Object.keys(newErrors);
@@ -161,7 +106,7 @@ export default function CheckoutPage({
         targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         setTimeout(() => targetEl.focus(), 300);
       }
-      setFormWarning('Please complete the required contact and delivery details above to continue.');
+      setFormWarning(t('requiredDetails'));
       return false;
     }
 
@@ -180,86 +125,32 @@ export default function CheckoutPage({
 
     const fullAddress = `${formData.address.trim()}${formData.city ? `, ${formData.city.trim()}` : ''}${formData.state ? `, ${formData.state.trim()}` : ''}`;
 
-    // 1. Upload screenshot to Cloudinary CDN if attached as base64
-    let finalReceiptUrl = paymentScreenshot;
-    if (paymentScreenshot && typeof paymentScreenshot === 'string' && paymentScreenshot.startsWith('data:image/')) {
-      try {
-        const uploaded = await uploadImageApi(paymentScreenshot, `receipt_${Date.now()}`);
-        if (uploaded) {
-          finalReceiptUrl = uploaded;
-        }
-      } catch (err) {
-        console.warn('Screenshot upload skipped, backend will handle:', err);
-      }
-    }
-
     const orderPayload = {
       customer_name: formData.name.trim(),
       phone: formData.phone.trim(),
-      email: formData.email.trim(),
       address: fullAddress,
       pincode: formData.pincode.trim(),
       notes: formData.notes.trim(),
-      items: cartItems.map(item => {
-        const itemPrice = Number(item.price ?? item.unitPrice ?? item.pricePerKg ?? 0);
-        const qty = Number(item.quantity ?? 1);
-        return {
-          id: item.id,
-          name: item.name,
-          teluguName: item.teluguName || '',
-          variant: item.variantLabel || item.variant || '1kg',
-          quantity: qty,
-          price: itemPrice,
-          unitPrice: itemPrice,
-          itemTotal: itemPrice * qty,
-          image: item.image
-        };
-      }),
-      subtotal: itemsSubtotal,
-      delivery_fee: deliveryFee,
+      items: cartItems.map(item => ({
+        id: item.id,
+        variantId: item.variantId,
+        variant: item.variantLabel || item.variant || '1kg',
+        quantity: item.quantity
+      })),
       grand_total: grandTotal,
-      courier_name: null,
-      estimated_delivery: null,
-      payment_method: 'WHATSAPP_UPI',
-      payment_status: finalReceiptUrl ? 'Screenshot Submitted' : 'Verification Pending',
-      payment_screenshot: finalReceiptUrl
     };
 
     try {
-      const result = await createOrderApi(orderPayload);
-      const placedOrder = result?.order || orderPayload;
-
+      // Store only a digest and random reference. A retry after reload can reuse the same order.
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(orderPayload)));
+      const signature = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+      const key = 'kitchen-checkout-' + signature;
+      const requestId = sessionStorage.getItem(key) || crypto.randomUUID();
+      sessionStorage.setItem(key, requestId);
+      const placedOrder = await createOrderApi({ ...orderPayload, request_id: requestId });
       setCreatedOrder(placedOrder);
-      onClearCart && onClearCart();
-
-      // Automatically open pre-filled WhatsApp confirmation with screenshot link
-      const waUrl = getWhatsAppOrderUrl(placedOrder.items || orderPayload.items || [], {
-        orderId: placedOrder.id,
-        name: placedOrder.customer_name,
-        phone: placedOrder.phone,
-        address: placedOrder.address,
-        pincode: placedOrder.pincode,
-        deliveryFee: placedOrder.delivery_fee ?? deliveryFee,
-        paymentMethod: placedOrder.payment_method,
-        notes: placedOrder.notes,
-        paymentScreenshot: placedOrder.payment_screenshot || finalReceiptUrl
-      });
-
-      try {
-        const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
-        if (!opened || opened.closed || typeof opened.closed === 'undefined') {
-          // Fallback via anchor with target="_blank" so the current page is NEVER replaced
-          const a = document.createElement('a');
-          a.href = waUrl;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        }
-      } catch (err) {
-        console.warn('Auto-open WhatsApp blocked; customer can use on-screen WhatsApp button:', err);
-      }
+      onClearCart?.();
+      sessionStorage.removeItem(key);
 
       // Trigger festive celebration confetti
       try {
@@ -270,7 +161,7 @@ export default function CheckoutPage({
         });
       } catch (err) { }
     } catch (err) {
-      alert('Order could not be saved to backend. Please check network connection: ' + err.message);
+      setFormWarning(err.status === 409 ? t('cartChanged') : t('saveRetry'));
     } finally {
       setSubmitting(false);
     }
@@ -420,14 +311,14 @@ export default function CheckoutPage({
               )}
 
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.88rem' }}>
-                <span style={{ color: '#6B7280' }}>Delivery Fee:</span>
+                <span style={{ color: '#6B7280' }}>{t('deliveryCharge')}</span>
                 <strong style={Number(createdOrder.delivery_fee) === 0 ? { color: '#166534' } : {}}>
                   {Number(createdOrder.delivery_fee) === 0 ? 'FREE (Above ₹2,000) 🎉' : `₹${Number(createdOrder.delivery_fee).toLocaleString('en-IN')}`}
                 </strong>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '8px', borderTop: '1px solid #E5E7EB', fontSize: '1.05rem' }}>
-                <span style={{ fontWeight: 700 }}>Total Amount:</span>
+                <span style={{ fontWeight: 700 }}>{t('totalAmount')}</span>
                 <strong style={{ color: '#8C2F1C' }}>₹{createdOrder.grand_total?.toLocaleString('en-IN')}</strong>
               </div>
             </div>
@@ -545,14 +436,14 @@ export default function CheckoutPage({
             <div className="checkout-card-header">
               <div className="card-header-icon"><User size={20} /></div>
               <div>
-                <h3>1. Customer Details</h3>
+                <h3>{t('contactStep')}</h3>
                 <p>The kitchen can use these details to follow up about your request.</p>
               </div>
             </div>
 
             <div className="checkout-form-grid">
               <div className={`form-field ${errors.name ? 'has-error' : ''}`}>
-                <label>Full Name <span className="required">*</span></label>
+                <label htmlFor="field-name">{t('yourFullName')} <span className="required">*</span></label>
                 <div className="form-input-wrap">
                   <User size={16} className="input-icon-left" />
                   <input
@@ -568,7 +459,7 @@ export default function CheckoutPage({
               </div>
 
               <div className={`form-field ${errors.phone ? 'has-error' : ''}`}>
-                <label>Mobile Number (WhatsApp Preferred) <span className="required">*</span></label>
+                <label htmlFor="field-phone">{t('phoneNumberLabel')} <span className="required">*</span></label>
                 <div className="form-input-wrap">
                   <Phone size={16} className="input-icon-left" />
                   <input
@@ -591,14 +482,14 @@ export default function CheckoutPage({
             <div className="checkout-card-header">
               <div className="card-header-icon"><MapPin size={20} /></div>
               <div>
-                <h3>2. Delivery Address</h3>
+                <h3>{t('deliveryStep')}</h3>
                 <p>Share your address so the kitchen can confirm delivery availability and details.</p>
               </div>
             </div>
 
             <div className="checkout-form-grid">
               <div className={`form-field form-full ${errors.address ? 'has-error' : ''}`}>
-                <label>Flat / House No. & Street Address <span className="required">*</span></label>
+                <label htmlFor="field-address">{t('streetLabel')} <span className="required">*</span></label>
                 <div className="form-input-wrap">
                   <MapPin size={16} className="input-icon-left" />
                   <input
@@ -614,7 +505,7 @@ export default function CheckoutPage({
               </div>
 
               <div className={`form-field ${errors.city ? 'has-error' : ''}`}>
-                <label>City / Town <span className="required">*</span></label>
+                <label htmlFor="field-city">{t('cityLabel')} <span className="required">*</span></label>
                 <input
                   id="field-city"
                   type="text"
@@ -627,8 +518,14 @@ export default function CheckoutPage({
                 {errors.city && <span className="form-error-text">{errors.city}</span>}
               </div>
 
+              <div className="form-field">
+                <label htmlFor="field-state">{t('stateLabel')}</label>
+                <input id="field-state" type="text" autoComplete="address-level1"
+                  value={formData.state} onChange={e => handleInputChange('state', e.target.value)} />
+              </div>
+
               <div className={`form-field ${errors.pincode ? 'has-error' : ''}`}>
-                <label>Pincode (6 Digits) <span className="required">*</span></label>
+                <label htmlFor="field-pincode">{t('pincodeLabel')} <span className="required">*</span></label>
                 <div className="form-input-wrap">
                   <input
                     id="field-pincode"
@@ -647,8 +544,8 @@ export default function CheckoutPage({
 
             {/* Special Instructions */}
             <div className="form-field" style={{ marginTop: '1rem' }}>
-              <label>Special Instructions / Kitchen Request (Optional)</label>
-              <textarea
+              <label htmlFor="field-notes">{t('specialRequest')}</label>
+              <textarea id="field-notes"
                 rows={2}
                 placeholder="e.g. Please wrap extra carefully for international luggage, or less spicy if possible..."
                 value={formData.notes}
@@ -684,129 +581,11 @@ export default function CheckoutPage({
                 <CheckCircle2 size={20} />
               </div>
               <div>
-                <h3 style={{ color: '#166534' }}>3. Payment & Confirmation</h3>
-                <p>Review the amount and continue on WhatsApp. The kitchen will confirm payment and order details with you.</p>
+                <h3 style={{ color: '#166534' }}>{t('paymentStep')}</h3>
+                <p>{t('confirmBeforePay')}</p>
               </div>
             </div>
 
-            <div className="pay-card-body">
-              {/* Part A: UPI Payment Section */}
-              <div className="pay-flow-section">
-                <div className="pay-section-header">
-                  <Smartphone size={18} className="pay-section-icon" />
-                  <span className="pay-section-heading">Make payment in any UPI app</span>
-                </div>
-
-                <div className="upi-pay-card">
-                  {/* Amount highlight row */}
-                  <div className="upi-amount-row">
-                    <span className="upi-amount-label">
-                      {isFreeDelivery ? 'Total amount (FREE Delivery applied)' : 'Total amount (including delivery)'}
-                    </span>
-                    <span className="upi-amount-value">₹{grandTotal.toLocaleString('en-IN')}</span>
-                  </div>
-
-                  {/* UPI ID display & copy row */}
-                  <div className="upi-address-box">
-                    <div className="upi-address-info">
-                      <span className="upi-address-label">Official Kitchen UPI ID</span>
-                      <span className="upi-address-text">{BRAND_INFO.upiId || '7793910819@ybl'}</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleCopyUpi}
-                      className={`btn-copy-upi ${isCopiedUpi ? 'copied' : ''}`}
-                      title="Copy UPI ID"
-                    >
-                      {isCopiedUpi ? <Check size={15} /> : <Copy size={15} />}
-                      <span>{isCopiedUpi ? 'Copied!' : 'Copy UPI ID'}</span>
-                    </button>
-                  </div>
-
-                  <div className="upi-apps-launch-label">Tap to open UPI app on phone:</div>
-                  <div className="upi-apps-grid">
-                    <a
-                      href={`upi://pay?pa=${BRAND_INFO.upiId || '7793910819@ybl'}&pn=Bramarambika+Foods&am=${grandTotal}&cu=INR&tn=Order+Delicacies`}
-                      className="upi-app-link gpay-link"
-                    >
-                      <span className="upi-dot" style={{ background: '#4285F4' }} />
-                      <span>Google Pay</span>
-                    </a>
-                    <a
-                      href={`phonepe://pay?pa=${BRAND_INFO.upiId || '7793910819@ybl'}&pn=Bramarambika+Foods&am=${grandTotal}&cu=INR&tn=Order+Delicacies`}
-                      className="upi-app-link phonepe-link"
-                    >
-                      <span className="upi-dot" style={{ background: '#5f259f' }} />
-                      <span>PhonePe</span>
-                    </a>
-                    <a
-                      href={`paytmmp://pay?pa=${BRAND_INFO.upiId || '7793910819@ybl'}&pn=Bramarambika+Foods&am=${grandTotal}&cu=INR&tn=Order+Delicacies`}
-                      className="upi-app-link paytm-link"
-                    >
-                      <span className="upi-dot" style={{ background: '#00baf2' }} />
-                      <span>Paytm</span>
-                    </a>
-                    <a
-                      href={`upi://pay?pa=${BRAND_INFO.upiId || '7793910819@ybl'}&pn=Bramarambika+Foods&am=${grandTotal}&cu=INR&tn=Order+Delicacies`}
-                      className="upi-app-link anyupi-link"
-                    >
-                      <span className="upi-dot" style={{ background: '#15803D' }} />
-                      <span>Any UPI App</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Part B: Attach Payment Screenshot */}
-              <div className="pay-flow-section">
-                <div className="pay-section-header">
-                  <Camera size={18} className="pay-section-icon" />
-                  <span className="pay-section-heading">Attach Payment Screenshot</span>
-                  <span className="optional-tag">Optional</span>
-                </div>
-
-                <label className="screenshot-upload-box">
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleScreenshotUpload}
-                    style={{ display: 'none' }}
-                  />
-                  {paymentScreenshot ? (
-                    <div className="screenshot-attached-state">
-                      <img src={paymentScreenshot} alt="Payment Proof" className="screenshot-attached-thumb" />
-                      <div className="screenshot-attached-details">
-                        <div className="screenshot-attached-title">
-                          <CheckCircle2 size={16} color="#15803D" />
-                          <span>Payment Screenshot Attached</span>
-                        </div>
-                        <span className="screenshot-change-text">Tap to choose a different image</span>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="screenshot-empty-state">
-                      <div className="camera-icon-wrapper">
-                        <UploadCloud size={22} color="#15803D" />
-                      </div>
-                      <div className="screenshot-empty-text">
-                        <span className="primary-prompt">Tap to attach payment screenshot</span>
-                        <span className="secondary-prompt">Select photo from gallery (or send in WhatsApp later)</span>
-                      </div>
-                    </div>
-                  )}
-                </label>
-              </div>
-
-              {/* Kitchen Guarantee Info */}
-              <div className="pay-flow-section pay-cta-section">
-                <div className="kitchen-guarantee-note" style={{ margin: 0 }}>
-                  <span className="note-emoji">💬</span>
-                  <p>
-                    Your order details, delivery address, and payment screenshot will be shared directly with our kitchen head on WhatsApp for prompt preparation & dispatch.
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
         </form>
 
@@ -851,12 +630,12 @@ export default function CheckoutPage({
             {/* Price Calculations */}
             <div className="summary-pricing">
               <div className="pricing-line">
-                <span>Items Subtotal:</span>
+                <span>{t('itemsSubtotal')}</span>
                 <strong>₹{itemsSubtotal.toLocaleString('en-IN')}</strong>
               </div>
 
               <div className="pricing-line">
-                <span>Delivery Fee:</span>
+                <span>{t('deliveryCharge')}</span>
                 <strong>
                   {isFreeDelivery ? (
                     <span style={{ color: '#166534' }}>FREE (Above ₹2,000) 🎉</span>
@@ -867,7 +646,7 @@ export default function CheckoutPage({
               </div>
 
               <div className="pricing-line total-line">
-                <span>Total Amount:</span>
+                <span>{t('totalAmount')}</span>
                 <span>₹{grandTotal.toLocaleString('en-IN')}</span>
               </div>
               {!isFreeDelivery ? (
@@ -903,7 +682,7 @@ export default function CheckoutPage({
 
             {/* Validation Warning Notice if user clicks without filling address */}
             {formWarning && (
-              <div className="checkout-form-warning-banner">
+              <div role="alert" className="checkout-form-warning-banner">
                 <AlertCircle size={18} className="warning-icon-shake" />
                 <span>{formWarning}</span>
               </div>
@@ -920,11 +699,11 @@ export default function CheckoutPage({
               {submitting ? (
                 <>
                   <Loader2 size={18} className="spin-icon" />
-                  <span>Saving request and opening WhatsApp...</span>
+                  <span>{t('savingRequest')}</span>
                 </>
               ) : (
                 <>
-                  <span>Continue to WhatsApp order request</span>
+                  <span>{t('saveRequest')}</span>
                   <span>(₹{grandTotal.toLocaleString('en-IN')})</span>
                 </>
               )}

@@ -55,8 +55,8 @@ backend/
 ## 🚀 Key Features
 
 1. **Decoupled Architecture**: Routes only route, Controllers only parse HTTP, Services handle all business logic and external integrations.
-2. **Admin Authentication**: Secure JWT token generation with role checking. Supports primary kitchen owner credentials (configured in `.env`) and Supabase Auth.
-3. **Supabase PostgreSQL Integration**: Real-time order persistence with fallback resiliency.
+2. **Admin Authentication**: Secure JWT token generation with role checking. Supports primary kitchen owner credentials (configured in `.env`).
+3. **Supabase PostgreSQL Integration**: Orders are acknowledged after PostgreSQL stores them.
 4. **Shiprocket Logistics Engine**: Live courier serviceability checks, automated domestic shipping rate calculations (Delhivery, BlueDart, DTDC), parcel booking, and AWB tracking.
 5. **Zero-Cost Deployment**: Runs 100% free on **Render**, **Railway**, **Fly.io**, or **Vercel**.
 6. **Docker Ready**: Production-optimized, multi-stage Alpine container with non-root security.
@@ -155,66 +155,15 @@ npm run dev
    - `ADMIN_PASSWORD`: `your_secure_password`
    - `HEX_SECRET_KEY`: `your_64_character_hex_secret_key`
    - `SUPABASE_URL`: `https://your-project-id.supabase.co`
-   - `SUPABASE_ANON_KEY`: `your_supabase_anon_key`
+   - `SUPABASE_SERVICE_ROLE_KEY`: `your_server_only_service_key`
 7. Click **Deploy Web Service**! Render will provide your free HTTPS backend URL (e.g., `https://bramarambika-api.onrender.com`).
 
 ---
 
 ## 🗄️ Supabase PostgreSQL Setup
 
-Run this simple SQL snippet in your [Supabase SQL Editor](https://supabase.com/dashboard) to ensure the `orders` table accepts customer orders:
+Apply `schema.sql` in the project SQL editor before deploying. It preserves existing orders, removes the old public policies and restricts database operations to the backend. Configure SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY only on the server. Run `npm run seed` in backend to add missing catalogue products.
 
-```sql
--- 1. Create orders table if not exists
-CREATE TABLE IF NOT EXISTS public.orders (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    created_at TIMESTAMPTZ DEFAULT NOW(),
-    customer_name TEXT NOT NULL,
-    phone TEXT NOT NULL,
-    address TEXT NOT NULL,
-    pincode TEXT NOT NULL,
-    notes TEXT,
-    items JSONB NOT NULL DEFAULT '[]'::jsonb,
-    subtotal NUMERIC NOT NULL DEFAULT 0,
-    delivery_fee NUMERIC NOT NULL DEFAULT 0,
-    grand_total NUMERIC NOT NULL DEFAULT 0,
-    status TEXT NOT NULL DEFAULT 'New',
-    payment_status TEXT NOT NULL DEFAULT 'Pending',
-    courier_name TEXT,
-    tracking_number TEXT
-);
+Before restarting a legacy service, export and reconcile any orders or catalogue edits stored only in its local JSON database. Keep that export private. Rotate the admin password and signing secret in Render, set CORS_ORIGIN to the exact storefront and admin origins, and set NODE_ENV to production. Monitor /api/health/ready for database availability.
 
--- 2. Allow anonymous public orders checkout
-ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Allow public insert orders" ON public.orders FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow admin read orders" ON public.orders FOR SELECT USING (true);
-CREATE POLICY "Allow admin update orders" ON public.orders FOR UPDATE USING (true);
-
--- 3. Create products table for real-time inventory management
-CREATE TABLE IF NOT EXISTS public.products (
-    id TEXT PRIMARY KEY,
-    created_at TIMESTAMPTZ DEFAULT NOW(),
-    name TEXT NOT NULL,
-    telugu_name TEXT,
-    category TEXT NOT NULL,
-    category_label TEXT,
-    price_per_kg NUMERIC NOT NULL,
-    unit TEXT DEFAULT 'kg',
-    tagline TEXT,
-    description TEXT,
-    badge TEXT,
-    image TEXT,
-    taste TEXT,
-    rating NUMERIC DEFAULT 5.0,
-    review_count INTEGER DEFAULT 0,
-    in_stock BOOLEAN DEFAULT true,
-    ingredients TEXT,
-    variant_prices JSONB DEFAULT '{}'::jsonb
-);
-
-ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Allow public read products" ON public.products FOR SELECT USING (true);
-CREATE POLICY "Allow admin write products" ON public.products FOR ALL USING (true);
-```
-
----
+Run the HTTP regression suite against a disposable local API seeded with default products. Set KITCHEN_TEST_API to its loopback URL including /api, and set KITCHEN_TEST_EMAIL and KITCHEN_TEST_PASSWORD to its test owner credentials. From backend, run `node --test test/checkout.integration.test.js`.

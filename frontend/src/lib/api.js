@@ -1,7 +1,17 @@
-import { supabase, saveOrderToDatabase } from './supabase';
+
 
 const rawBackendUrl = import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 const BACKEND_URL = rawBackendUrl.replace(/\/+$/, '');
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 75000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 /**
  * Fetch all live products from Backend API
@@ -13,7 +23,7 @@ export async function fetchProductsApi(filters = {}) {
     if (filters.inStock !== undefined && filters.inStock !== null) params.append('inStock', filters.inStock);
     if (filters.search) params.append('search', filters.search);
 
-    const response = await fetch(`${BACKEND_URL}/products?${params.toString()}`);
+    const response = await fetchWithTimeout(`${BACKEND_URL}/products?${params.toString()}`);
     if (response.ok) {
       const result = await response.json();
       if (result.success && Array.isArray(result.data)) {
@@ -27,46 +37,19 @@ export async function fetchProductsApi(filters = {}) {
 }
 
 /**
- * Create a new customer order (Dispatches to Backend with Supabase fallback)
+ * Create a new customer order
  */
 export async function createOrderApi(orderData) {
-  try {
-    const response = await fetch(`${BACKEND_URL}/orders`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(orderData)
-    });
-
-    if (response.ok) {
-      const result = await response.json();
-      if (result.success && result.data) {
-        return { success: true, order: result.data };
-      }
-    }
-  } catch (err) {
-    console.warn('[API] Backend unreachable, falling back to direct Supabase save:', err);
+  const response = await fetchWithTimeout(`${BACKEND_URL}/orders`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(orderData)
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result?.success || !result.data?.id) {
+    const error = new Error(result?.message || 'Could not save your request.');
+    error.status = response.status;
+    throw error;
   }
-
-  return saveOrderToDatabase(orderData);
+  return result.data;
 }
-
-/**
- * Upload image (e.g. payment screenshot) to Cloudinary via Backend API
- */
-export async function uploadImageApi(dataUrl, name = 'receipt') {
-  try {
-    const response = await fetch(`${BACKEND_URL}/upload`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image: dataUrl, name })
-    });
-    if (response.ok) {
-      const result = await response.json();
-      return result?.data?.url || null;
-    }
-  } catch (err) {
-    console.warn('[API] Receipt upload error:', err);
-  }
-  return null;
-}
-
