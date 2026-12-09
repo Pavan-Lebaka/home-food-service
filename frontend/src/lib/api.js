@@ -53,3 +53,11 @@ export async function createOrderApi(orderData) {
   }
   return result.data;
 }
+
+export async function paymentApi(path, body) {
+  const response = await fetchWithTimeout(BACKEND_URL + '/payments/' + path, body ? {
+    method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body)
+  } : {});
+  if (!response.ok) throw new Error('Payment service is unavailable. Please try again.');
+  return response.json();
+}

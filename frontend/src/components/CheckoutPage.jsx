@@ -7,7 +7,8 @@ import {
   MessageCircle, PackageCheck, ShieldCheck, ShoppingCart
 } from 'lucide-react';
 import { BRAND_INFO } from '../data/products.js';
-import { createOrderApi } from '../lib/api.js';
+import GatewayReceipt from './GatewayReceipt';
+import { createOrderApi, paymentApi } from '../lib/api.js';
 import {
   FREE_DELIVERY_THRESHOLD,
   calculateDeliveryFee
@@ -48,6 +49,15 @@ export default function CheckoutPage({
   const [submitting, setSubmitting] = useState(false);
   const [createdOrder, setCreatedOrder] = useState(null);
 
+  const cartSignature = JSON.stringify(cartItems.map(({ id, variantId, quantity }) => [id, variantId, quantity]));
+  const [prepaid, setPrepaid] = useState(null);
+  const [paymentSession,setPaymentSession]=useState(()=>{
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('kitchen-payment'));
+      return saved && (!cartItems.length || saved.cartSignature === cartSignature) ? saved : null;
+    } catch { return null; }
+  });
+  useEffect(()=>{paymentApi('config').then(c=>setPrepaid(c.enabled)).catch(()=>setPrepaid(false));},[]);
   // Calculate pricing
   const itemsSubtotal = useMemo(() => {
     return cartItems.reduce((acc, item) => {
@@ -117,7 +127,7 @@ export default function CheckoutPage({
   // Submit Order to Backend
   const handlePlaceOrder = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
-    if (submitting) return;
+    if (submitting || prepaid===null) return;
     if (!validateForm()) return;
     if (cartItems.length === 0) return;
 
@@ -147,6 +157,13 @@ export default function CheckoutPage({
       const key = 'kitchen-checkout-' + signature;
       const requestId = sessionStorage.getItem(key) || crypto.randomUUID();
       sessionStorage.setItem(key, requestId);
+      if (prepaid) {
+        const result = await paymentApi('checkout', { ...orderPayload, request_id: requestId });
+        const session = { ...result, checkoutKey: key, cartSignature };
+        sessionStorage.setItem('kitchen-payment', JSON.stringify(session));
+        setPaymentSession(session);
+        return;
+      }
       const placedOrder = await createOrderApi({ ...orderPayload, request_id: requestId });
       setCreatedOrder(placedOrder);
       onClearCart?.();
@@ -170,6 +187,9 @@ export default function CheckoutPage({
   // -------------------------------------------------------------
   // VIEW: EMPTY CART STATE
   // -------------------------------------------------------------
+  if(paymentSession) return <GatewayReceipt session={paymentSession} onPaid={()=>{
+    if(sessionStorage.getItem(paymentSession.checkoutKey)){sessionStorage.removeItem(paymentSession.checkoutKey);if(cartSignature===paymentSession.cartSignature)onClearCart?.();}
+  }} onExit={settled=>{if(settled)sessionStorage.removeItem('kitchen-payment');setPaymentSession(null);handleBackToStore();}}/>;
   if (cartItems.length === 0 && !createdOrder) {
     return (
       <div className="checkout-page-wrapper">
@@ -389,14 +409,14 @@ export default function CheckoutPage({
             <span className="checkout-brand-diya">🪔</span>
             <div className="checkout-brand-info">
               <div className="checkout-brand-title">Bramarambika Home Foods</div>
-              <div className="checkout-brand-sub">Review & send by WhatsApp</div>
+              <div className="checkout-brand-sub">{prepaid?'Review your order':'Review & send by WhatsApp'}</div>
             </div>
           </div>
 
           <div className="checkout-header-right">
-            <div className="checkout-security-badge" title="Continue your order on WhatsApp">
+            <div className="checkout-security-badge" title={prepaid?'Secure payment':'Continue your order on WhatsApp'}>
               <MessageCircle size={15} />
-              <span>Order request</span>
+              <span>{prepaid?'Secure payment':'Order request'}</span>
             </div>
 
             <button type="button" onClick={handleBackToStore} className="checkout-back-link" title="Return to store">
@@ -582,7 +602,7 @@ export default function CheckoutPage({
               </div>
               <div>
                 <h3 style={{ color: '#166534' }}>{t('paymentStep')}</h3>
-                <p>{t('confirmBeforePay')}</p>
+                <p>{prepaid?'Pay securely with Razorpay after reviewing your total.':t('confirmBeforePay')}</p>
               </div>
             </div>
 
@@ -676,7 +696,7 @@ export default function CheckoutPage({
               </div>
               <div className="trust-badge-item">
                 <MessageCircle size={14} className="trust-badge-icon" />
-                <span>WhatsApp Request</span>
+                <span>{prepaid?'Online payment':'WhatsApp Request'}</span>
               </div>
             </div>
 
@@ -692,7 +712,7 @@ export default function CheckoutPage({
             <button
               type="button"
               onClick={handlePlaceOrder}
-              disabled={submitting}
+              disabled={submitting || prepaid===null}
               className="btn-place-order"
               style={{ background: '#15803D' }}
             >
@@ -703,14 +723,14 @@ export default function CheckoutPage({
                 </>
               ) : (
                 <>
-                  <span>{t('saveRequest')}</span>
+                  <span>{prepaid?'Continue to payment':t('saveRequest')}</span>
                   <span>(₹{grandTotal.toLocaleString('en-IN')})</span>
                 </>
               )}
             </button>
 
             <div style={{ textAlign: 'center', marginTop: '10px', fontSize: '0.74rem', color: '#166534', fontWeight: 600 }}>
-              💬 Direct kitchen confirmation on +91 {BRAND_INFO.whatsappNumber}
+              {prepaid?'Your receipt will appear here once payment is confirmed.':'Direct kitchen confirmation on +91 '+BRAND_INFO.whatsappNumber}
             </div>
           </div>
         </aside>

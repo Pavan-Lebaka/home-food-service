@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { fetchOrdersApi, updateOrderApi, fetchStatsApi } from '../lib/api';
+import { retryKitchenAlert, fetchOrdersApi, updateOrderApi, fetchStatsApi } from '../lib/api';
 import { BRAND_INFO } from '../constants/brand';
 import ProductManagement from './ProductManagement';
 import {
@@ -402,6 +402,7 @@ export default function AdminDashboard({ user, onLogout, onBackToStore }) {
                       copied={copiedOrderId === order.id}
                       onStatusChange={handleStatusChange}
                       onPaymentToggle={handlePaymentStatusToggle}
+                      onRetryAlert={async()=>{try{await retryKitchenAlert(order.id);await loadOrders({silent:true});}catch(e){setErrorMsg(e.message);}}}
                       onCopyAddress={handleCopyAddress}
                       onWhatsAppNotify={handleSendWhatsAppNotification}
                       onArchiveOrder={handleArchiveOrder}
@@ -470,6 +471,7 @@ function OrderCard({
   copied,
   onStatusChange,
   onPaymentToggle,
+  onRetryAlert,
   onCopyAddress,
   onWhatsAppNotify,
   onArchiveOrder,
@@ -491,6 +493,7 @@ function OrderCard({
   // Normalized display status
   const displayStatus = useMemo(() => {
     const s = (order.status || '').toLowerCase();
+    if (s === 'awaiting payment') return 'Awaiting payment';
     if (s === 'delivered' || s === 'shipped') return 'Delivered';
     if (s.includes('preparing') || s.includes('kitchen') || s === 'packed' || s.includes('pickup')) return 'Preparing';
     if (s === 'cancelled') return 'Cancelled';
@@ -525,9 +528,10 @@ function OrderCard({
             type="button"
             onClick={() => onPaymentToggle(order.id, order.payment_status)}
             className={`payment-pill ${order.payment_status === 'Paid' ? 'paid' : 'pending'}`}
-            title="Click to toggle payment status"
+            disabled={order.payment_method==='RAZORPAY'}
+            title={order.payment_method==='RAZORPAY'?'Verified by Razorpay':'Click to toggle payment status'}
           >
-            {order.payment_status === 'Paid' ? '✓ Paid' : '⏳ Payment Pending'}
+            {order.payment_status || 'Pending'}
           </button>
         </div>
       </div>
@@ -559,7 +563,8 @@ function OrderCard({
           )}
 
           {/* Payment Proof Screenshot Widget */}
-          {order.payment_screenshot ? (
+          {order.payment_method==='RAZORPAY' ? <div>Kitchen WhatsApp · {order.alert_status || 'Awaiting payment'}
+            {order.alert_status==='Failed' && <button type="button" onClick={onRetryAlert}>Retry kitchen alert</button>}</div> : order.payment_screenshot ? (
             <div className="payment-proof-widget">
               <div className="payment-proof-left">
                 <img
@@ -603,6 +608,7 @@ function OrderCard({
 
             <button
               type="button"
+              hidden={order.payment_method==='RAZORPAY'}
               onClick={() => onWhatsAppNotify(order)}
               className="action-pill-btn whatsapp"
               title="Open WhatsApp chat with prefilled message"
@@ -684,9 +690,10 @@ function OrderCard({
             id={`status-${order.id}`}
             value={displayStatus}
             onChange={(e) => onStatusChange(order.id, e.target.value)}
-            disabled={updating}
+            disabled={updating || (order.payment_method==='RAZORPAY' && order.payment_status!=='Paid')}
             className="status-select"
           >
+            {displayStatus==='Awaiting payment' && <option>Awaiting payment</option>}
             <option value="Order Placed">📦 Order Placed</option>
             <option value="Preparing">🥣 Preparing in Kitchen</option>
             <option value="Delivered">✅ Delivered</option>
@@ -695,7 +702,7 @@ function OrderCard({
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: 'auto', flexWrap: 'wrap' }}>
-          {displayStatus !== 'Delivered' && (
+          {displayStatus !== 'Delivered' && (order.payment_method!=='RAZORPAY' || order.payment_status==='Paid') && (
             <button
               type="button"
               onClick={() => onStatusChange(order.id, 'Delivered')}
@@ -724,7 +731,8 @@ function OrderCard({
 
           <button
             type="button"
-            onClick={() => onWhatsAppNotify(order)}
+            hidden={order.payment_method==='RAZORPAY'}
+              onClick={() => onWhatsAppNotify(order)}
             className="btn-secondary-workflow whatsapp"
             style={{ padding: '6px 12px', fontSize: '0.8rem' }}
             title="Send WhatsApp update to customer"

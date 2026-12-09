@@ -14,7 +14,7 @@ function replay(existing, fingerprint) {
 }
 
 class OrdersService {
-  async createOrder(input) {
+  async createOrder(input, method = 'WHATSAPP_UPI') {
     const id = input.request_id || randomUUID();
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
       throw new ApiError(400, 'Invalid request reference.');
@@ -38,7 +38,7 @@ class OrdersService {
       }
       return { id: item.id, pack, quantity: item.quantity };
     });
-    const fingerprint = createHash('sha256').update(JSON.stringify([details, requested, Number(input.grand_total)])).digest('hex');
+    const fingerprint = createHash('sha256').update(JSON.stringify([details, requested, Number(input.grand_total), ...(method === 'RAZORPAY' ? [method] : [])])).digest('hex');
     const orders = () => database().from('orders');
     const lookup = () => readResult(orders().select('*').eq('id', id).maybeSingle());
     const existing = await lookup();
@@ -58,7 +58,7 @@ class OrdersService {
     const grand_total = subtotal + delivery_fee;
     if (Number(input.grand_total) !== grand_total) throw new ApiError(409, 'Prices have changed. Refresh the menu and update your cart.');
     const payload = { id, ...details, items, subtotal, delivery_fee, grand_total, request_hash: fingerprint,
-      status: 'New', payment_status: 'Pending', payment_method: 'WHATSAPP_UPI' };
+      status: method === 'RAZORPAY' ? 'Awaiting payment' : 'New', payment_status: 'Pending', payment_method: method };
     const result = await orders().insert(payload).select('*').single();
     if (result.error?.code === '23505') return replay(await lookup(), fingerprint);
     return readResult(result);
@@ -85,12 +85,21 @@ class OrdersService {
   }
 
   async updateOrder(id, changes) {
+    const current = await this.getOrderById(id);
+    if (current.payment_method === 'RAZORPAY' && (changes.payment_status !== undefined ||
+        (changes.status !== undefined && current.payment_status !== 'Paid'))) {
+      throw new ApiError(409, 'Gateway payment confirmation is required.');
+    }
     const updates = {};
     for (const key of ['status', 'payment_status', 'courier_name', 'tracking_number', 'notes', 'archived']) {
       if (changes[key] !== undefined) updates[key] = changes[key];
     }
     if (!Object.keys(updates).length) throw new ApiError(400, 'No valid order changes.');
-    const order = await readResult(database().from('orders').update(updates).eq('id', id).select('*').maybeSingle());
+    let query = database().from('orders').update(updates).eq('id', id);
+    if (current.payment_method === 'RAZORPAY' && updates.status !== undefined) {
+      query = query.eq('payment_status', 'Paid');
+    }
+    const order = await readResult(query.select('*').maybeSingle());
     if (!order) throw new ApiError(404, 'Order not found.');
     return order;
   }

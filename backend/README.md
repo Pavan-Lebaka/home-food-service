@@ -167,3 +167,15 @@ Apply `schema.sql` in the project SQL editor before deploying. It preserves exis
 Before restarting a legacy service, export and reconcile any orders or catalogue edits stored only in its local JSON database. Keep that export private. Rotate the admin password and signing secret in Render, set CORS_ORIGIN to the exact storefront and admin origins, and set NODE_ENV to production. Monitor /api/health/ready for database availability.
 
 Run the HTTP regression suite against a disposable local API seeded with default products. Set KITCHEN_TEST_API to its loopback URL including /api, and set KITCHEN_TEST_EMAIL and KITCHEN_TEST_PASSWORD to its test owner credentials. From backend, run `node --test test/checkout.integration.test.js`.
+
+## Prepaid checkout and kitchen WhatsApp alerts
+
+Apply `schema.sql` followed by `payments.sql` to the chosen Supabase project. Checkout keeps the existing manual flow until the server has the provider variables in `.env.example` and `PREPAID_CHECKOUT=true`. Store credentials only on the API host.
+
+1. Start with Razorpay Test Mode and automatic payment capture. Subscribe the HTTPS endpoint `/api/webhooks/razorpay` to `payment.captured`, `order.paid` and `refund.processed`. Set the webhook signing secret independently of the API secret.
+2. Configure a Meta test sender and a verified, opted-in kitchen recipient. Set `KITCHEN_WHATSAPP_TO` to the staff number with country code, digits only. Set the supported Graph version and template language from your Meta account. Subscribe the WhatsApp Business Account's messages webhook to `/api/webhooks/whatsapp` with the verify token and app secret.
+3. Submit a kitchen order template with seven positional body parameters in order: order reference, items and quantities, paid amount in INR, customer name, customer phone, address including PIN, and kitchen notes. Use the exact approved template name and language. All dispatches use the configured kitchen number.
+4. Test payment, cancellation, browser refresh, payment reconciliation, an unavailable recipient, and a full refund in a separate test environment. Confirm a paid order appears in admin and the staff handset receives the details. The API polls Supabase for queued alerts while running. Use an always-on instance for time-sensitive dispatch.
+5. Activate live credentials after merchant approval and test delivery. Turning the flag off pauses new prepaid checkouts. Keep provider secrets and webhook subscriptions active for in-flight orders and refunds.
+
+The integration suite uses simulated provider responses with a disposable seeded local database. Set `KITCHEN_TEST_DB` to its loopback Supabase URL and `KITCHEN_TEST_DB_KEY` to the disposable server key, then run `node --test test/payments.integration.test.js`. Never use a production database for that suite.

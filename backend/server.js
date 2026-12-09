@@ -2,6 +2,13 @@ import app from './src/app.js';
 import { env } from './src/config/env.js';
 import { checkSupabaseHealth } from './src/config/supabase.js';
 
+import { dispatchAlert } from './src/services/kitchen-alerts.js';
+async function processAlerts() {
+  try { await dispatchAlert(); } catch { console.error('[KITCHEN] Alert queue temporarily unavailable'); }
+  setTimeout(processAlerts, 5000).unref();
+}
+processAlerts();
+
 const PORT = env.PORT || 5000;
 
 // Catch unhandled synchronous exceptions

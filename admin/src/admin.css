@@ -2073,3 +2073,25 @@
 }
 
 
+
+@media (max-width: 700px) {
+  .admin-top-nav { position: static; }
+  .admin-main-body { margin-top: 1rem; padding-inline: 12px; }
+  .admin-nav-inner, .admin-user-cluster, .admin-nav-tabs, .order-card-header,
+  .order-card-footer, .order-header-left, .order-header-right, .customer-info-row,
+  .pm-image-picker-wrap { flex-wrap: wrap; }
+  .admin-nav-inner { padding: 12px; }
+  .admin-user-cluster { width: 100%; }
+  .user-email-pill { max-width: 100%; overflow-wrap: anywhere; }
+  .admin-nav-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .admin-tab-btn { white-space: normal; padding: 10px 6px; justify-content: center; }
+  .admin-nav-btn, .filter-pill, .admin-tab-btn, .pm-modal-close { min-height: 42px; }
+  .order-id-badge, .order-customer-pane, .order-items-pane { min-width: 0; overflow-wrap: anywhere; }
+  .order-card-body, .pm-form-row { grid-template-columns: minmax(0,1fr); }
+  .pm-search-wrap, .pm-form-group, .pm-form-group input, .pm-form-group select { min-width: 0; max-width: 100%; }
+  .pm-search-wrap { flex-basis: 100%; }
+  .pm-modal-card { max-height: 92dvh; }
+  .pm-form { padding: 14px; }
+  .pm-table-wrapper { overflow-x: auto; }
+}
+.action-pill-btn[hidden] { display: none; }

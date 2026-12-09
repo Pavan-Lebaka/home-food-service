@@ -1,9 +1,12 @@
+import {enabled} from '../services/payments.js';
+import {ApiError} from '../utils/ApiError.js';
 import { ordersService } from '../services/orders.service.js';
 import { ApiResponse } from '../utils/ApiResponse.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { HTTP_STATUS } from '../constants/httpStatus.js';
 
 export const createOrder = asyncHandler(async (req, res) => {
+  if(enabled()) throw new ApiError(409,'Use the online payment checkout.');
   const order = await ordersService.createOrder(req.body);
   res.status(HTTP_STATUS.CREATED).json(
     new ApiResponse(HTTP_STATUS.CREATED, order, 'Order placed successfully')

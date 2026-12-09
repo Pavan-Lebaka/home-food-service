@@ -296,3 +296,10 @@ export async function trackShipmentApi(awbCode) {
     throw err;
   }
 }
+
+export async function retryKitchenAlert(id) {
+  const res = await fetchWithTimeout(BACKEND_URL+'/payments/alerts/'+encodeURIComponent(id)+'/retry',{
+    method:'POST',headers:{Authorization:'Bearer '+getAdminToken()}
+  });
+  if (!res.ok) throw new Error('Could not requeue the kitchen alert.');
+}

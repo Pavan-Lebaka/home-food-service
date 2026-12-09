@@ -827,7 +827,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .nav-desktop-links { display: none; }
   .mobile-menu-trigger { display: inline-grid; place-items: center; }
 }
-@media (max-width: 800px) {
+@media (max-width: 990px) {
   html { scroll-padding-top: 78px; }
   .nav-layout-container { height: 66px; }
   .nav-desktop-links, .nav-actions-right .nav-whatsapp-pill { display: none; }
@@ -835,6 +835,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .mobile-nav-bottom-links { display: flex; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; padding: 8px 20px 18px; border-bottom: 1px solid rgba(68,54,40,.13); box-shadow: 0 10px 20px rgba(48,39,31,.08); opacity: 0; visibility: hidden; transform: translateY(-5px); transition: .2s ease; }
   .mobile-nav-bottom-links.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
   .mobile-nav-link { display: block; padding: 12px 5px; border-bottom: 1px solid rgba(68,54,40,.09); color: #50463c; }
+}
+@media (max-width: 800px) {
   .hero-carousel-section { min-height: auto; }
   .hero-content-container { display: flex !important; flex-direction: column; min-height: 0 !important; padding-top: 30px; }
   .hero-slide-caption-wrap { max-width: 650px; padding: 10px 0 0; }
@@ -1739,4 +1741,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .stamp-sub-text {
     font-size: 7.5px;
   }
+}
+
+@media (max-width: 400px) {
+  .annapurna-main-navbar .nav-layout-container { display: flex; gap: 4px; padding-inline: 8px; width: 100%; }
+  .nav-layout-container .store-brand-left { min-width: 0; flex: 1; gap: 4px; }
+  .store-brand-left .brand-crest-svg { display: none; }
+  .store-brand-left .brand-titles-wrap { min-width: 0; }
+  .nav-layout-container .nav-actions-right { flex: none; gap: 2px; }
+  .collections-cards-grid { grid-template-columns: minmax(0,1fr); }
+  .collection-card .collection-explore-btn { white-space: normal; }
+}
+@media (max-width: 400px) {
+  .collections-cards-grid .collection-card { grid-template-columns: 32px minmax(0,1fr); }
+  .collection-card-action { flex-wrap: wrap; }
 }
