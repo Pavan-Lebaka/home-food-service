@@ -3,7 +3,7 @@
 # Multi-stage lightweight Node Alpine build
 # ==============================================================
 
-FROM node:20-alpine AS base
+FROM node:24-alpine AS base
 
 # Install security updates
 RUN apk update && apk upgrade && rm -rf /var/cache/apk/*
