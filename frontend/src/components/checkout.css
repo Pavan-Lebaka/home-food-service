@@ -1728,3 +1728,13 @@
 .gateway-receipt ul { padding-inline-start: 1.25rem; text-align: start; }
 .order-id-chip { max-width: 100%; overflow-wrap: anywhere; }
 .checkout-summary-col, .summary-item-info { min-width: 0; }
+
+.manual-payment { width: min(42rem, calc(100% - 24px)); margin: 1.5rem auto; overflow-wrap: anywhere; }
+.manual-payment h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.manual-payment h2 { font-size: 1.15rem; color: #632d20; }
+.manual-payment p, .manual-payment ul { margin: .65rem 0; line-height: 1.5; }
+.manual-payment ul { padding-inline-start: 1.25rem; }
+.manual-payment section { border-top: 1px solid #e4d8ce; margin-top: 1rem; padding-top: 1rem; }
+.manual-actions { display: flex; align-items: stretch; flex-wrap: wrap; gap: .6rem; }
+.manual-actions > * { flex: 1 1 12rem; text-align: center; min-width: 0; text-decoration: none; }
+@media (max-width: 480px) { .manual-payment { padding: 1.25rem; } }

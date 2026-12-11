@@ -1,7 +1,7 @@
 
 
 const rawBackendUrl = import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-const BACKEND_URL = rawBackendUrl.replace(/\/+$/, '');
+export const BACKEND_URL = rawBackendUrl.replace(/\/+$/, '');
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 75000) {
   const controller = new AbortController();

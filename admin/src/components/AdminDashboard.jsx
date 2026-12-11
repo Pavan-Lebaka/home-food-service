@@ -591,7 +591,7 @@ function OrderCard({
           ) : (
             <div style={{ fontSize: '0.75rem', color: '#B45309', background: '#FFFBEB', padding: '6px 10px', borderRadius: '6px', border: '1px solid #FDE68A', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <AlertCircle size={13} />
-              <span>No screenshot uploaded online. Confirm via customer's WhatsApp chat.</span>
+              <span>Match the WhatsApp screenshot and order reference to the credit in your UPI account before marking this order paid.</span>
             </div>
           )}
 

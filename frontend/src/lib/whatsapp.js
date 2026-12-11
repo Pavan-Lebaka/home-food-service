@@ -35,15 +35,17 @@ export function generateWhatsAppOrderMessage(cartItems, customerDetails = {}) {
     : `₹${deliveryFee.toLocaleString('en-IN')}`;
 
   // Clean, professional, structured WhatsApp template (Universal UTF-8 safe emojis)
+  const manual = Boolean(customerDetails.orderId && customerDetails.paymentMethod === 'WHATSAPP_UPI');
   let message = `*BRAMARAMBIKA HOME FOODS — ORDER REQUEST*\n\n`;
-  message += `Namaste! I would like to place this order. Please confirm availability and the next steps.\n\n`;
+  if (manual) message += `Namaste! Please match my UPI receipt to this website order.\n\n`;
+  else message += `Namaste! I would like to place this order. Please confirm availability and the next steps.\n\n`;
   if (customerDetails.orderId) message += `📋 *Website reference:* ${orderId}\n`;
   message += `📅 *Date:* ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}\n\n`;
   message += `🛒 *ORDERED DELICACIES:*\n${itemsList}\n\n`;
   message += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
   message += `💰 *Items Subtotal:* ₹${itemsSubtotal.toLocaleString('en-IN')}\n`;
   message += `📦 *Delivery Fee:* ${deliveryText}\n`;
-  message += `💳 *Payment:* Awaiting kitchen confirmation\n`;
+  message += manual ? `💳 *Payment:* Manual UPI · awaiting kitchen verification\n` : `💳 *Payment:* Awaiting kitchen confirmation\n`;
   message += `💰 *Total Amount:* ₹${grandTotal.toLocaleString('en-IN')}\n`;
   message += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
 
@@ -69,6 +71,7 @@ export function generateWhatsAppOrderMessage(cartItems, customerDetails = {}) {
   }
 
   if (paymentScreenshot) message += `\n📸 A payment receipt is included for your review. Please verify it directly.\n`;
+  if (manual) return message.trim();
   message += `\nI understand that opening WhatsApp does not complete the order. I will send this message to the kitchen to continue. Dhanyavadalu! 🙏`;
 
   return message;

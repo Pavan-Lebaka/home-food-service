@@ -13,8 +13,7 @@ import {
   FREE_DELIVERY_THRESHOLD,
   calculateDeliveryFee
 } from '../lib/shipping.js';
-import { getWhatsAppOrderUrl } from '../lib/whatsapp.js';
-import confetti from 'canvas-confetti';
+import ManualPayment from './ManualPayment';
 import './checkout.css';
 
 export default function CheckoutPage({
@@ -47,7 +46,11 @@ export default function CheckoutPage({
   // Form errors & submission
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
-  const [createdOrder, setCreatedOrder] = useState(null);
+  const [createdOrder, setCreatedOrder] = useState(() => {
+    try {
+      return cartItems.length ? null : JSON.parse(sessionStorage.getItem('kitchen-manual-order'));
+    } catch { return null; }
+  });
 
   const cartSignature = JSON.stringify(cartItems.map(({ id, variantId, quantity }) => [id, variantId, quantity]));
   const [prepaid, setPrepaid] = useState(null);
@@ -72,6 +75,7 @@ export default function CheckoutPage({
 
   // Clean navigation back to store
   const handleBackToStore = () => {
+    sessionStorage.removeItem('kitchen-manual-order');
     setCreatedOrder(null);
     setFormData({
       name: '',
@@ -165,18 +169,13 @@ export default function CheckoutPage({
         return;
       }
       const placedOrder = await createOrderApi({ ...orderPayload, request_id: requestId });
-      setCreatedOrder(placedOrder);
+      const { id, customer_name, phone, address, pincode, notes, items, subtotal, delivery_fee, grand_total, payment_method } = placedOrder;
+      const receipt = { id, customer_name, phone, address, pincode, notes, items, subtotal, delivery_fee, grand_total, payment_method };
+      sessionStorage.setItem('kitchen-manual-order', JSON.stringify(receipt));
+      setCreatedOrder(receipt);
       onClearCart?.();
       sessionStorage.removeItem(key);
 
-      // Trigger festive celebration confetti
-      try {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 }
-        });
-      } catch (err) { }
     } catch (err) {
       setFormWarning(err.status === 409 ? t('cartChanged') : t('saveRetry'));
     } finally {
@@ -232,169 +231,7 @@ export default function CheckoutPage({
   // VIEW: ORDER SUCCESS / CONFIRMATION SCREEN
   // -------------------------------------------------------------
   if (createdOrder) {
-    const whatsappOrderUrl = getWhatsAppOrderUrl(createdOrder.items || [], {
-      orderId: createdOrder.id,
-      name: createdOrder.customer_name,
-      phone: createdOrder.phone,
-      address: createdOrder.address,
-      pincode: createdOrder.pincode,
-      deliveryFee: createdOrder.delivery_fee ?? deliveryFee,
-      paymentMethod: createdOrder.payment_method,
-      notes: createdOrder.notes
-    });
-
-    return (
-      <div className="checkout-page-wrapper">
-        <header className="checkout-header">
-          <div className="checkout-header-inner">
-            <div className="checkout-brand">
-              <span className="checkout-brand-diya">🪔</span>
-              <div>
-                <div className="checkout-brand-title">Bramarambika Home Foods</div>
-                <div className="checkout-brand-sub">Order Acknowledgment</div>
-              </div>
-            </div>
-            <button type="button" onClick={handleBackToStore} className="checkout-back-link">
-              <ArrowLeft size={16} />
-              <span>Return to Store</span>
-            </button>
-          </div>
-        </header>
-
-        <div className="success-screen-wrapper">
-          <div className="success-card">
-            <div className="success-icon-wrap" style={{ background: '#DCFCE7', color: '#15803D' }}>
-              <CheckCircle2 size={44} />
-            </div>
-            <h2 className="success-title">Order request saved</h2>
-            <p style={{ color: '#4B5563', fontSize: '1rem', marginBottom: '1rem' }}>
-              Thank you, <strong>{createdOrder.customer_name}</strong>. Your website request has been saved. Send it to the kitchen on WhatsApp to continue; the kitchen still needs to confirm your order.
-            </p>
-
-            {createdOrder.id && <div className="order-id-chip" style={{ background: '#FFF9F6', border: '1.5px dashed #8C2F1C', padding: '8px 16px', borderRadius: '10px', display: 'inline-block', marginBottom: '1.25rem' }}>
-              <span style={{ color: '#6B7280', fontSize: '0.85rem' }}>Website reference: </span>
-              <strong style={{ color: '#8C2F1C', fontSize: '1.05rem', letterSpacing: '0.5px' }}>#{createdOrder.id}</strong>
-            </div>}
-
-            <div className="tracking-timeline request-next-steps">
-              <div className="timeline-step completed"><div className="timeline-dot"><Check size={18} /></div><div className="timeline-label">Request saved</div><div className="timeline-sub">Website reference only</div></div>
-              <div className="timeline-step active"><div className="timeline-dot"><MessageCircle size={18} /></div><div className="timeline-label">Send on WhatsApp</div><div className="timeline-sub">Kitchen confirmation is still needed</div></div>
-            </div>
-
-            {/* Order Receipt Card */}
-            <div style={{ background: '#FAF5EE', borderRadius: '12px', padding: '1.25rem', textAlign: 'left', marginBottom: '1.5rem', border: '1px solid rgba(217, 154, 23, 0.25)' }}>
-              <h4 style={{ margin: '0 0 10px', color: '#8C2F1C', fontSize: '0.95rem', fontWeight: 800 }}>
-                📋 Order Receipt Summary
-              </h4>
-
-              {/* Items Table */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '12px', borderBottom: '1px solid #E5E7EB', paddingBottom: '10px' }}>
-                {(createdOrder.items || []).map((item, idx) => (
-                  <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                    <span style={{ color: '#374151' }}>
-                      {idx + 1}. {item.name} ({item.variant || '1kg'}) × {item.quantity}
-                    </span>
-                    <strong style={{ color: '#1F2937' }}>
-                      ₹{((item.price || 0) * item.quantity).toLocaleString('en-IN')}
-                    </strong>
-                  </div>
-                ))}
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.88rem' }}>
-                <span style={{ color: '#6B7280' }}>Customer:</span>
-                <strong>{createdOrder.customer_name} ({createdOrder.phone})</strong>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.88rem' }}>
-                <span style={{ color: '#6B7280' }}>Delivery Address:</span>
-                <span style={{ maxWidth: '65%', textAlign: 'right', color: '#374151' }}>
-                  {createdOrder.address} - {createdOrder.pincode}
-                </span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.88rem' }}>
-                <span style={{ color: '#6B7280' }}>Payment Mode:</span>
-                <strong style={{ color: '#15803D' }}>{createdOrder.payment_method}</strong>
-              </div>
-
-              {createdOrder.payment_screenshot && (
-                <div style={{ margin: '10px 0 6px', background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: '8px', padding: '8px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.8rem', color: '#166534', fontWeight: 600 }}>📸 Payment Proof Attached</span>
-                  <a
-                    href={createdOrder.payment_screenshot}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ fontSize: '0.75rem', color: '#15803D', fontWeight: 700, textDecoration: 'underline' }}
-                  >
-                    View Receipt
-                  </a>
-                </div>
-              )}
-
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.88rem' }}>
-                <span style={{ color: '#6B7280' }}>{t('deliveryCharge')}</span>
-                <strong style={Number(createdOrder.delivery_fee) === 0 ? { color: '#166534' } : {}}>
-                  {Number(createdOrder.delivery_fee) === 0 ? 'FREE (Above ₹2,000) 🎉' : `₹${Number(createdOrder.delivery_fee).toLocaleString('en-IN')}`}
-                </strong>
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '8px', borderTop: '1px solid #E5E7EB', fontSize: '1.05rem' }}>
-                <span style={{ fontWeight: 700 }}>{t('totalAmount')}</span>
-                <strong style={{ color: '#8C2F1C' }}>₹{createdOrder.grand_total?.toLocaleString('en-IN')}</strong>
-              </div>
-            </div>
-
-            {/* WhatsApp Confirmation Box */}
-            <div style={{ background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: '10px', padding: '12px 16px', marginBottom: '1.25rem', textAlign: 'left' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#166534', fontWeight: 700, fontSize: '0.9rem', marginBottom: '4px' }}>
-                <span>💬 Continue your order on WhatsApp</span>
-              </div>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#166534', lineHeight: 1.45 }}>
-                Click below, then send the prepared order request to <strong>{BRAND_INFO.whatsappNumber}</strong>. Opening WhatsApp alone does not place or confirm the order. The kitchen will confirm availability, payment and delivery details with you.
-              </p>
-              {createdOrder.payment_screenshot && (
-                <p style={{ margin: '6px 0 0', fontSize: '0.78rem', color: '#15803D', fontWeight: 600 }}>
-                  ✓ Your payment receipt link is included in the message. You can also send the photo file directly in the chat!
-                </p>
-              )}
-            </div>
-
-            {/* Actions */}
-            <div className="success-actions" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <a
-                href={whatsappOrderUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-whatsapp-confirm"
-                style={{
-                  background: '#25D366',
-                  color: '#FFFFFF',
-                  fontWeight: 800,
-                  fontSize: '0.95rem',
-                  padding: '14px 20px',
-                  borderRadius: '12px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  textDecoration: 'none',
-                  boxShadow: '0 4px 14px rgba(37, 211, 102, 0.35)'
-                }}
-              >
-                <span>📲 Send Order Request to WhatsApp ({BRAND_INFO.whatsappNumber})</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={handleBackToStore}
-                className="btn-return-home"
-              >
-                <span>Continue Shopping at Bramarambika</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
+    return <ManualPayment order={createdOrder} onDone={handleBackToStore} />;
   }
 
   // -------------------------------------------------------------
@@ -602,7 +439,7 @@ export default function CheckoutPage({
               </div>
               <div>
                 <h3 style={{ color: '#166534' }}>{t('paymentStep')}</h3>
-                <p>{prepaid?'Pay securely with Razorpay after reviewing your total.':t('confirmBeforePay')}</p>
+                <p>{prepaid?'Pay securely with Razorpay after reviewing your total.':'Save your order to see the UPI payment details. After paying, send your screenshot and order details to the kitchen on WhatsApp.'}</p>
               </div>
             </div>
 
@@ -723,7 +560,7 @@ export default function CheckoutPage({
                 </>
               ) : (
                 <>
-                  <span>{prepaid?'Continue to payment':t('saveRequest')}</span>
+                  <span>{prepaid?'Continue to payment':'Save order & view UPI details'}</span>
                   <span>(₹{grandTotal.toLocaleString('en-IN')})</span>
                 </>
               )}
